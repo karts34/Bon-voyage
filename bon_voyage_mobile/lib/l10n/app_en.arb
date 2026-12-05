@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "BON VOYAGE",
+  "tagline": "One Journey. Every Possibility.",
+  "brandMessage": "All Transport. All Prices. One AI.",
+  "navHome": "Home",
+  "navCompare": "Compare",
+  "navAi": "AI",
+  "navMyTrips": "My Trips",
+  "navProfile": "Profile",
+  "helloTraveler": "Hello, Traveller!",
+  "whereGoingToday": "Where are we going today?",
+  "searchAllTransport": "Search All Transport",
+  "demoEstimatesNotice": "Illustrative demo estimates — verify live fares before booking."
+}

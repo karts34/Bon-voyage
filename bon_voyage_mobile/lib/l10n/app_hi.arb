@@ -1,0 +1,15 @@
+{
+  "@@locale": "hi",
+  "appTitle": "BON VOYAGE",
+  "tagline": "एक यात्रा। हर संभावना।",
+  "brandMessage": "सभी परिवहन। सभी किराए। एक AI।",
+  "navHome": "होम",
+  "navCompare": "तुलना",
+  "navAi": "AI",
+  "navMyTrips": "मेरी यात्राएं",
+  "navProfile": "प्रोफ़ाइल",
+  "helloTraveler": "नमस्ते, यात्री!",
+  "whereGoingToday": "आज हम कहाँ जा रहे हैं?",
+  "searchAllTransport": "सभी परिवहन खोजें",
+  "demoEstimatesNotice": "ये केवल उदाहरणात्मक अनुमान हैं — बुकिंग से पहले लाइव किराया जांचें।"
+}

@@ -1,0 +1,15 @@
+{
+  "@@locale": "ta",
+  "appTitle": "BON VOYAGE",
+  "tagline": "ஒரு பயணம். அனைத்து வாய்ப்புகளும்.",
+  "brandMessage": "அனைத்து போக்குவரத்து. அனைத்து கட்டணங்கள். ஒரே AI.",
+  "navHome": "முகப்பு",
+  "navCompare": "ஒப்பிடு",
+  "navAi": "AI",
+  "navMyTrips": "பயணங்கள்",
+  "navProfile": "சுயவிவரம்",
+  "helloTraveler": "வணக்கம், பயணி!",
+  "whereGoingToday": "இன்று நாம் எங்கு செல்கிறோம்?",
+  "searchAllTransport": "அனைத்து போக்குவரத்தும் தேடு",
+  "demoEstimatesNotice": "இவை மாதிரி மதிப்பீடுகள் மட்டுமே — முன்பதிவுக்கு முன் நேரலை கட்டணத்தை உறுதிப்படுத்தவும்."
+}
