@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05091B"/>
+      <stop offset="100%" stop-color="#1A154A"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="300" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1533"/>
+      <stop offset="100%" stop-color="#15264A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="580" cy="120" r="130" fill="#4169FF" fill-opacity="0.15"/>
+  <path d="M0 320 L800 320 L800 450 L0 450 Z" fill="url(#road)"/>
+  <path d="M80 385 L720 385" stroke="#35D5F2" stroke-width="2" stroke-dasharray="22 18" stroke-opacity="0.6"/>
+  <path d="M180 285 L250 225 Q275 205 330 205 L490 205 Q540 205 570 232 L630 285 Q650 295 650 315 L650 330 L160 330 L160 305 Q160 290 180 285 Z" fill="#101D3B" stroke="#536DFF" stroke-width="2.5"/>
+  <path d="M265 225 L485 225 L540 268 L230 268 Z" fill="#258BFF" fill-opacity="0.3" stroke="#35D5F2" stroke-width="1.5"/>
+  <circle cx="245" cy="332" r="34" fill="#05091B" stroke="#657CFF" stroke-width="4"/>
+  <circle cx="245" cy="332" r="14" fill="#35D5F2"/>
+  <circle cx="565" cy="332" r="34" fill="#05091B" stroke="#657CFF" stroke-width="4"/>
+  <circle cx="565" cy="332" r="14" fill="#35D5F2"/>
+  <ellipse cx="638" cy="296" rx="14" ry="7" fill="#54E8FF"/>
+</svg>

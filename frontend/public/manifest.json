@@ -1,0 +1,22 @@
+{
+  "name": "BON VOYAGE — AI Travel Intelligence",
+  "short_name": "BON VOYAGE",
+  "description": "One Journey. Every Possibility. All Transport. All Prices. One AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05091B",
+  "theme_color": "#05091B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/brand/bon-voyage-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/bon-voyage-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

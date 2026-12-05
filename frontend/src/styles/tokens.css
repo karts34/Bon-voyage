@@ -1,0 +1,45 @@
+:root {
+  /* Midnight Aurora Background Palette */
+  --bg-main: #05091B;
+  --bg-secondary: #080F27;
+  --bg-section: #0B1533;
+  --bg-card: #101D3B;
+  --bg-elevated: #15264A;
+  --bg-sidebar: #080F26;
+  --bg-input: #111F40;
+
+  /* Primary Accents */
+  --accent-electric: #4169FF;
+  --accent-royal: #3155E7;
+  --accent-neon: #258BFF;
+  --accent-violet: #7955FF;
+  --accent-purple-glow: #A16BFF;
+  --accent-deep-purple: #5729D9;
+  --accent-cyan: #35D5F2;
+  --accent-neon-cyan: #54E8FF;
+
+  /* Text Colours */
+  --text-primary: #F7F8FF;
+  --text-secondary: #C1CCE5;
+  --text-muted: #8796BA;
+  --text-disabled: #596887;
+  --text-link: #69B9FF;
+
+  /* Status Colours */
+  --status-success: #37D98B;
+  --status-warning: #FFCA62;
+  --status-error: #FF647C;
+  --status-info: #45BFFF;
+
+  /* Borders */
+  --border-default: #1B2C50;
+  --border-active: #536DFF;
+  --border-hover: #657CFF;
+
+  /* Gradients */
+  --gradient-primary-btn: linear-gradient(110deg, #4169FF, #7955FF);
+  --gradient-hero-bg: linear-gradient(135deg, #05091B, #111C4B, #21125A);
+  --gradient-aurora-glow: linear-gradient(120deg, #4169FF, #7955FF, #35D5F2);
+  --gradient-card-highlight: linear-gradient(145deg, #15264A, #101D3B);
+  --gradient-cyan-highlight: linear-gradient(90deg, #258BFF, #35D5F2);
+}
