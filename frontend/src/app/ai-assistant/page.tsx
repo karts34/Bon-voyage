@@ -10,6 +10,7 @@ import {
   History,
   Mic,
   Plus,
+  RotateCcw,
   Send,
   Sparkles,
   Trash2,
@@ -67,10 +68,10 @@ interface ChatMessage {
 
 const SUGGESTED_PROMPTS = [
   "Compare train and bus prices from Salem to Chennai",
+  "Plan my trip from Salem to Chennai within ₹5,000",
   "Plan a 3-day trip from Chennai to Ooty within ₹9000",
   "Can I combine train and metro from Salem to Chennai?",
   "Find tourist attractions near Madurai",
-  "Calculate my total travel expenses for Salem to Chennai",
 ];
 
 function AIAssistantContent() {
@@ -213,6 +214,11 @@ function AIAssistantContent() {
     setTimeout(() => setCopiedId(null), 1800);
   };
 
+  const retryLastPrompt = () => {
+    const lastUser = [...messages].reverse().find((m) => m.role === "user");
+    if (lastUser) sendMessage(lastUser.content);
+  };
+
   return (
     <AppShell showSidebar>
       <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[calc(100vh-120px)]">
@@ -346,6 +352,14 @@ function AIAssistantContent() {
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                           Listen
+                        </button>
+                        <button
+                          type="button"
+                          onClick={retryLastPrompt}
+                          className="text-xs text-aurora-text-muted hover:text-aurora-accent-cyan inline-flex items-center gap-1"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          Retry
                         </button>
                       </div>
                     )}

@@ -226,6 +226,7 @@ def seed_database(db: Session) -> None:
             "attractions": [
                 ("Marina Beach", "Nature", "Expansive urban shoreline ideal for sunrise and twilight strolls along the Bay of Bengal.", None, "Free public beach access", 90, 13.0500, 80.2824, 3.8, "Paved promenade along main stretch", "MRTS Thiruvallikeni / Bus / Auto"),
                 ("Kapaleeshwarar Temple", "Historical", "Iconic Dravidian gopuram architecture in historic Mylapore.", None, "Free entry; special darshan fees may apply", 75, 13.0338, 80.2699, 5.2, "Footwear removal required; check ramp entry", "Mylapore MRTS / Metro Thirumayilai"),
+                ("Fort St. George", "Historical", "17th-century coastal fortress and museum complex showcasing Chennai's colonial and legislative heritage.", None, "Museum entry nominal; verify counter rates", 90, 13.0796, 80.2870, 2.1, "Ground courtyard accessible; ID check at gate", "Chennai Fort MRTS / High Court Metro"),
                 ("Government Museum Egmore", "Cultural", "Historic museum complex featuring Chola bronzes and heritage galleries.", 50, "Illustrative fee ~₹50; verify counter rates", 120, 13.0725, 80.2564, 2.4, "Ground-floor galleries accessible", "Egmore Railway & Metro"),
             ],
         },

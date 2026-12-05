@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { AppShell } from "@/components/layouts/AppShell";
+import { TransportCostBarChart } from "@/components/budget/BudgetCharts";
 import { Button } from "@/components/ui/Button";
 import { Badge, Card, DataStatusBadge } from "@/components/ui/Surface";
 import { PermissionDeniedState, SkeletonCard } from "@/components/ui/SystemStates";
@@ -467,14 +468,25 @@ export function AdminConsole({ section = "overview" }: { section?: string }) {
           </Card>
         )}
 
-        {(section === "analytics" || section === "settings") && (
-          <Card className="p-5 space-y-3">
-            <h2 className="font-heading font-bold text-lg capitalize">{section} Overview</h2>
+        {(section === "overview" || section === "analytics" || section === "settings") && analytics && (
+          <Card className="p-5 space-y-4">
+            <h2 className="font-heading font-bold text-lg capitalize">
+              {section === "overview" ? "Popular Corridors & Search Trends" : `${section} Overview`}
+            </h2>
             <p className="text-sm text-aurora-text-secondary">
               Database-derived search analytics and platform governance settings.
             </p>
+            {analytics.popular_routes.length > 0 && (
+              <TransportCostBarChart
+                data={analytics.popular_routes.map((r) => ({
+                  name: `${r.origin}→${r.destination}`,
+                  price: r.search_count,
+                  durationHrs: r.search_count,
+                }))}
+              />
+            )}
             <div className="space-y-2 text-xs">
-              {analytics?.popular_routes.map((r) => (
+              {analytics.popular_routes.map((r) => (
                 <div key={`${r.origin}-${r.destination}`} className="p-3 rounded-md bg-aurora-bg-secondary flex justify-between capitalize">
                   <span>{r.origin} → {r.destination}</span>
                   <span className="font-bold text-aurora-accent-cyan tabular-nums">{r.search_count} searches</span>

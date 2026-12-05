@@ -7,9 +7,11 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDown,
   ArrowUp,
+  Download,
   Plus,
   Printer,
   Save,
+  Share2,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -197,6 +199,26 @@ function ItineraryContent() {
     }
   };
 
+  const sharePlan = () => {
+    if (!plan) return;
+    const summary = `${plan.title}\nEstimated Total: ${formatINR(plan.estimated_total_inr)}\n` +
+      plan.days.map((d) => `Day ${d.day_number}: ${d.theme_title} (${formatINR(d.estimated_daily_cost_inr)})`).join("\n");
+    navigator.clipboard?.writeText(summary);
+    pushToast({ title: "Itinerary summary copied to clipboard", variant: "success" });
+  };
+
+  const exportPlan = () => {
+    if (!plan) return;
+    const blob = new Blob([JSON.stringify(plan, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${plan.origin_slug}-to-${plan.destination_slug}-itinerary.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    pushToast({ title: "Itinerary exported", variant: "success" });
+  };
+
   const currentDayObj = plan?.days.find((d) => d.day_number === activeDay);
 
   return (
@@ -216,6 +238,12 @@ function ItineraryContent() {
             <div className="flex flex-wrap gap-2 print:hidden">
               <Button size="sm" variant="secondary" leftIcon={<Save className="h-4 w-4" />} onClick={saveToAccount}>
                 Save Plan
+              </Button>
+              <Button size="sm" variant="ghost" leftIcon={<Share2 className="h-4 w-4" />} onClick={sharePlan}>
+                Share
+              </Button>
+              <Button size="sm" variant="ghost" leftIcon={<Download className="h-4 w-4" />} onClick={exportPlan}>
+                Export
               </Button>
               <Button size="sm" variant="ghost" leftIcon={<Printer className="h-4 w-4" />} onClick={() => window.print()}>
                 Print

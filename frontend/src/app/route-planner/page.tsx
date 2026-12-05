@@ -21,6 +21,7 @@ function RoutePlannerContent() {
   const [destination, setDestination] = useState(params.get("to") || "chennai");
   const [selectedRouteId, setSelectedRouteId] = useState<string | undefined>(undefined);
   const [mobileView, setMobileView] = useState("options");
+  const [routeFilter, setRouteFilter] = useState("multimodal");
 
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["route-plan", origin, destination],
@@ -32,8 +33,13 @@ function RoutePlannerContent() {
     enabled: origin !== destination,
   });
 
-  const routes = data?.routes || [];
-  const activeRoute = routes.find((r) => r.id === selectedRouteId) || routes[0];
+  const allRoutes = data?.routes || [];
+  const routes =
+    routeFilter === "direct"
+      ? allRoutes.filter((r) => !r.is_multimodal || r.transfers_count === 0)
+      : allRoutes.filter((r) => r.is_multimodal || r.transfers_count > 0);
+  const displayRoutes = routes.length > 0 ? routes : allRoutes;
+  const activeRoute = displayRoutes.find((r) => r.id === selectedRouteId) || displayRoutes[0];
 
   const handleSaveRoute = async () => {
     if (!activeRoute) return;
@@ -104,18 +110,28 @@ function RoutePlannerContent() {
           <ErrorState message={(error as Error).message} onRetry={() => refetch()} />
         )}
 
-        {!isLoading && routes.length > 0 && (
+        {!isLoading && allRoutes.length > 0 && (
           <>
-            <div className="lg:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <Tabs
-                activeId={mobileView}
-                onChange={setMobileView}
+                activeId={routeFilter}
+                onChange={setRouteFilter}
                 items={[
-                  { id: "options", label: "Route Options" },
-                  { id: "map", label: "Map" },
-                  { id: "timeline", label: "Timeline" },
+                  { id: "multimodal", label: "Multimodal Routes" },
+                  { id: "direct", label: "Direct Routes" },
                 ]}
               />
+              <div className="lg:hidden">
+                <Tabs
+                  activeId={mobileView}
+                  onChange={setMobileView}
+                  items={[
+                    { id: "options", label: "Route Options" },
+                    { id: "map", label: "Map" },
+                    { id: "timeline", label: "Timeline" },
+                  ]}
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -126,7 +142,7 @@ function RoutePlannerContent() {
                 }`}
               >
                 <div className={mobileView === "timeline" ? "hidden lg:block space-y-3" : "space-y-3"}>
-                  {routes.map((route) => {
+                  {displayRoutes.map((route) => {
                     const active = activeRoute?.id === route.id;
                     return (
                       <button
@@ -222,7 +238,7 @@ function RoutePlannerContent() {
                 }`}
               >
                 <RouteMap
-                  routes={routes}
+                  routes={displayRoutes}
                   selectedRouteId={activeRoute?.id}
                   onSelectRoute={setSelectedRouteId}
                 />

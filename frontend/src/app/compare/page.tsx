@@ -358,7 +358,7 @@ function CompareContent() {
               <DataStatusBadge status="DEMONSTRATION" />
             </div>
             <p className="text-xs text-aurora-text-secondary">
-              Date: {dateStr} · {adults + children} Passenger(s) · Priority: {prefParam}
+              Date: {dateStr} · {adults + children} Passenger(s) · Priority: {prefParam} · Illustrative estimates only — Not live fares or confirmed schedules.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -406,15 +406,15 @@ function CompareContent() {
           />
         )}
 
-        {/* 3-Column Comparison Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* 3-Column Comparison Layout (240px filters / flexible results / 300px AI panel) */}
+        <div className="grid grid-cols-1 lg:grid-cols-[245px_minmax(0,1fr)_300px] gap-6 items-start">
           {/* Left Filter Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3">
+          <aside className="hidden lg:block">
             <Card className="p-5">{filtersBody}</Card>
           </aside>
 
           {/* Main Results */}
-          <div className="lg:col-span-6 space-y-4">
+          <div className="space-y-4 min-w-0">
             {/* Horizontal Transport Tabs + Sorting Tabs */}
             <div className="flex gap-1.5 overflow-x-auto pb-1">
               {[
@@ -618,7 +618,7 @@ function CompareContent() {
           </div>
 
           {/* Right Sidebar: AI Recommendation & Multimodal Link */}
-          <aside className="lg:col-span-3 space-y-4">
+          <aside className="space-y-4">
             <GlassPanel className="p-5 space-y-4">
               <div className="flex items-center gap-2 text-aurora-accent-cyan">
                 <Sparkles className="h-5 w-5" />

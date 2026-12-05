@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Save, Sparkles } from "lucide-react";
 import { BudgetDonutChart } from "@/components/budget/BudgetCharts";
 import { AppShell } from "@/components/layouts/AppShell";
 import { Button } from "@/components/ui/Button";
 import { InputField, RangeSlider, SelectDropdown } from "@/components/ui/Input";
 import { Badge, Card, GlassPanel } from "@/components/ui/Surface";
 import { apiRequest, formatINR } from "@/lib/api";
+import { useApp } from "@/stores/app-provider";
 
 interface BudgetItem {
   category: string;
@@ -28,8 +29,9 @@ interface BudgetResponse {
 }
 
 export default function BudgetOptimizerPage() {
-  const [totalBudget, setTotalBudget] = useState(12000);
-  const [passengers, setPassengers] = useState(2);
+  const { pushToast } = useApp();
+  const [totalBudget, setTotalBudget] = useState(8000);
+  const [passengers, setPassengers] = useState(1);
   const [days, setDays] = useState(3);
   const [transportTier, setTransportTier] = useState("budget");
   const [accomTier, setAccomTier] = useState("mid_range");
@@ -208,6 +210,24 @@ export default function BudgetOptimizerPage() {
               }}
             >
               Optimize with AI
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              leftIcon={<Save className="h-4 w-4" />}
+              onClick={() => {
+                if (result) {
+                  localStorage.setItem("bv_saved_budget", JSON.stringify(result));
+                  pushToast({
+                    title: "Budget plan saved",
+                    description: `Target ${formatINR(result.total_budget_inr)} · Estimated ${formatINR(result.estimated_total_inr)}`,
+                    variant: "success",
+                  });
+                }
+              }}
+            >
+              Save Budget
             </Button>
           </Card>
 

@@ -64,7 +64,7 @@ function TouristGuideContent() {
   const params = useSearchParams();
   const { user, pushToast } = useApp();
   const [slug, setSlug] = useState(params.get("destination") || "chennai");
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState("Attractions");
 
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["destination-guide", slug],
@@ -84,9 +84,14 @@ function TouristGuideContent() {
     }
   };
 
-  const filteredAttractions = (data?.attractions || []).filter(
-    (a) => category === "all" || a.category.toLowerCase().includes(category.toLowerCase())
-  );
+  const filteredAttractions = (data?.attractions || []).filter((a) => {
+    if (category === "Attractions") return true;
+    if (category === "Culture")
+      return a.category === "Historical" || a.category === "Cultural";
+    if (category === "Activities")
+      return a.category === "Nature" || a.category === "Landmark";
+    return true;
+  });
 
   return (
     <AppShell showSidebar>
@@ -154,13 +159,40 @@ function TouristGuideContent() {
                   activeId={category}
                   onChange={setCategory}
                   items={[
-                    { id: "all", label: "All Attractions" },
-                    { id: "Nature", label: "Nature" },
-                    { id: "Historical", label: "Historical" },
-                    { id: "Cultural", label: "Cultural" },
-                    { id: "Landmark", label: "Landmarks" },
+                    { id: "Attractions", label: "Attractions" },
+                    { id: "Food", label: "Food" },
+                    { id: "Activities", label: "Activities" },
+                    { id: "Culture", label: "Culture" },
+                    { id: "Nearby Places", label: "Nearby Places" },
                   ]}
                 />
+
+                {category === "Food" && (
+                  <Card className="p-5 space-y-3">
+                    <h3 className="font-heading font-bold text-lg">Regional Food & Local Cuisine</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {data.local_foods.map((food) => (
+                        <div key={food} className="p-3.5 rounded-md bg-aurora-bg-secondary border border-aurora-border-default text-sm">
+                          {food}
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+                )}
+
+                {category === "Nearby Places" && (
+                  <Card className="p-5 space-y-3">
+                    <h3 className="font-heading font-bold text-lg">Nearby Transit & Connections</h3>
+                    <div className="space-y-2.5">
+                      {data.attractions.map((a) => (
+                        <div key={a.id} className="p-3.5 rounded-md bg-aurora-bg-secondary border border-aurora-border-default flex justify-between items-center text-xs">
+                          <span className="font-semibold text-sm">{a.name}</span>
+                          <span className="text-aurora-accent-cyan">{a.distance_from_center_km} km · {a.nearby_transport}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {filteredAttractions.map((attr) => (

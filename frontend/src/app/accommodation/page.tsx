@@ -5,11 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, MapPin } from "lucide-react";
+import { Check, ExternalLink, MapPin, Scale } from "lucide-react";
 import { AppShell } from "@/components/layouts/AppShell";
 import { Button } from "@/components/ui/Button";
 import { RangeSlider, SelectDropdown } from "@/components/ui/Input";
-import { Badge, Card, DataStatusBadge } from "@/components/ui/Surface";
+import { Badge, Card, DataStatusBadge, GlassPanel } from "@/components/ui/Surface";
 import { EmptyState, ErrorState, SkeletonCard } from "@/components/ui/SystemStates";
 import { apiRequest, formatINR } from "@/lib/api";
 
@@ -37,6 +37,9 @@ function AccommodationContent() {
   const [maxPrice, setMaxPrice] = useState(8000);
   const [checkIn, setCheckIn] = useState("2026-12-20");
   const [checkOut, setCheckOut] = useState("2026-12-22");
+  const [guests, setGuests] = useState("2");
+  const [rooms, setRooms] = useState("1");
+  const [compareIds, setCompareIds] = useState<string[]>([]);
 
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["stays", destination, tier, maxPrice],
@@ -73,7 +76,7 @@ function AccommodationContent() {
           </p>
         </div>
 
-        <Card className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+        <Card className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 items-end">
           <SelectDropdown
             label="Destination"
             value={destination}
@@ -121,6 +124,27 @@ function AccommodationContent() {
               className="w-full min-h-[44px] bg-aurora-bg-input border border-aurora-border-default rounded-md px-3 text-sm"
             />
           </div>
+          <SelectDropdown
+            label="Guests"
+            value={guests}
+            onChange={setGuests}
+            options={[
+              { value: "1", label: "1 Guest" },
+              { value: "2", label: "2 Guests" },
+              { value: "4", label: "4 Guests" },
+              { value: "6", label: "6 Guests" },
+            ]}
+          />
+          <SelectDropdown
+            label="Rooms"
+            value={rooms}
+            onChange={setRooms}
+            options={[
+              { value: "1", label: "1 Room" },
+              { value: "2", label: "2 Rooms" },
+              { value: "3", label: "3 Rooms" },
+            ]}
+          />
           <RangeSlider
             label="Max Nightly Rate"
             min={800}
@@ -187,7 +211,19 @@ function AccommodationContent() {
                     {formatINR(stay.estimated_price_per_night_inr)}
                   </span>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  <Button
+                    size="sm"
+                    variant={compareIds.includes(stay.id) ? "cyan" : "ghost"}
+                    leftIcon={compareIds.includes(stay.id) ? <Check className="h-3.5 w-3.5" /> : <Scale className="h-3.5 w-3.5" />}
+                    onClick={() =>
+                      setCompareIds((prev) =>
+                        prev.includes(stay.id) ? prev.filter((x) => x !== stay.id) : prev.slice(-2).concat(stay.id)
+                      )
+                    }
+                  >
+                    Compare
+                  </Button>
                   <Link href={`/accommodation/${stay.id}`}>
                     <Button size="sm" variant="secondary">Details</Button>
                   </Link>
@@ -199,6 +235,26 @@ function AccommodationContent() {
             </Card>
           ))}
         </div>
+
+        {compareIds.length >= 2 && (
+          <GlassPanel className="p-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <h3 className="font-heading font-bold text-sm">Comparing {compareIds.length} Stays ({guests} Guest(s), {rooms} Room(s))</h3>
+              <Button size="sm" variant="ghost" onClick={() => setCompareIds([])}>Clear</Button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              {stays.filter((s) => compareIds.includes(s.id)).map((s) => (
+                <div key={s.id} className="p-3 rounded-md bg-aurora-bg-secondary border border-aurora-border-default">
+                  <div className="font-bold">{s.name}</div>
+                  <div className="text-aurora-accent-cyan font-bold tabular-nums mt-1">
+                    {formatINR(s.estimated_price_per_night_inr * Number(rooms))}/night ({rooms} rm)
+                  </div>
+                  <div className="text-aurora-text-muted mt-0.5">{s.distance_to_center_km} km from center</div>
+                </div>
+              ))}
+            </div>
+          </GlassPanel>
+        )}
       </div>
     </AppShell>
   );

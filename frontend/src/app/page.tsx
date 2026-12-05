@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Compass,
   Globe2,
+  Heart,
   Languages,
   Map,
   Scale,
@@ -61,7 +62,36 @@ const ALL_MODULES = [
 ];
 
 export default function HomePage() {
-  const { t } = useApp();
+  const { user, t, pushToast } = useApp();
+
+  const handleToggleFav = async (e: React.MouseEvent, slug: string, title: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!user) {
+      pushToast({
+        title: "Sign in to save favourites",
+        description: `Create or sign in to save ${title} to your Favourites.`,
+        variant: "info",
+      });
+      return;
+    }
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1"}/favourites/${slug}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("bv_access_token") || ""}`,
+          },
+        }
+      );
+      if (res.ok) {
+        pushToast({ title: `${title} saved to Favourites`, variant: "success" });
+      }
+    } catch {
+      pushToast({ title: "Could not save favourite", variant: "error" });
+    }
+  };
 
   return (
     <AppShell>
@@ -242,6 +272,83 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* AI, ROUTE PLANNER, BUDGET & TOURIST GUIDE PREVIEWS */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 pb-14 space-y-6">
+        <div>
+          <Badge tone="info">Intelligent Planning Ecosystem</Badge>
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl mt-2">
+            AI Assistant, Multimodal Routes, Budget & Guide
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <GlassPanel className="p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <Badge tone="violet">AI Travel Assistant</Badge>
+              <h3 className="font-heading font-bold text-lg">&ldquo;Where would you like to go?&rdquo;</h3>
+              <p className="text-xs text-aurora-text-secondary">
+                Ask in English, Tamil, or Hindi to compare modes, build 3-day budgets, and extract
+                grounded transport cards.
+              </p>
+            </div>
+            <Link href="/ai-assistant">
+              <Button size="sm" className="w-full" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+                Open AI Chat
+              </Button>
+            </Link>
+          </GlassPanel>
+
+          <GlassPanel className="p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <Badge tone="info">Multimodal Routes</Badge>
+              <h3 className="font-heading font-bold text-lg">Train + Metro · Bus + Auto</h3>
+              <p className="text-xs text-aurora-text-secondary">
+                Door-to-door segments with dark interactive route canvas, transfer buffers, and
+                first/last-mile validation.
+              </p>
+            </div>
+            <Link href="/route-planner?from=salem&to=chennai">
+              <Button size="sm" variant="secondary" className="w-full" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+                Plan Multimodal Route
+              </Button>
+            </Link>
+          </GlassPanel>
+
+          <GlassPanel className="p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <Badge tone="success">Smart Budget Optimizer</Badge>
+              <h3 className="font-heading font-bold text-lg tabular-nums">
+                Budget ₹8,000 · Est. ₹7,400
+              </h3>
+              <p className="text-xs text-aurora-text-secondary">
+                Interactive expense sliders across transport, stays, food, and sightseeing with ₹600
+                remaining indicator.
+              </p>
+            </div>
+            <Link href="/budget-optimizer">
+              <Button size="sm" variant="secondary" className="w-full" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+                Optimize Budget
+              </Button>
+            </Link>
+          </GlassPanel>
+
+          <GlassPanel className="p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <Badge tone="violet">AI Tourist Guide</Badge>
+              <h3 className="font-heading font-bold text-lg">11 Curated India Guides</h3>
+              <p className="text-xs text-aurora-text-secondary">
+                Discover landmarks, local dishes, nearby transit, and add stops straight to your
+                day-by-day itinerary.
+              </p>
+            </div>
+            <Link href="/tourist-guide?destination=chennai">
+              <Button size="sm" variant="secondary" className="w-full" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
+                Explore Guide
+              </Button>
+            </Link>
+          </GlassPanel>
+        </div>
+      </section>
+
       {/* 12 CORE MODULES BENTO GRID */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 py-14 space-y-6">
         <div>
@@ -295,8 +402,8 @@ export default function HomePage() {
               <Button variant="secondary" size="sm">View All 11 Destinations</Button>
             </Link>
           </div>
-          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto pb-2 md:overflow-visible">
-            {FEATURED_DESTINATIONS.slice(0, 8).map((d) => (
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 overflow-x-auto pb-2 md:overflow-visible">
+            {FEATURED_DESTINATIONS.map((d) => (
               <Link
                 key={d.slug}
                 href={`/tourist-guide?destination=${d.slug}`}
@@ -310,6 +417,14 @@ export default function HomePage() {
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-aurora-bg-main via-aurora-bg-main/30 to-transparent" />
+                <button
+                  type="button"
+                  aria-label={`Save ${d.title} to favourites`}
+                  onClick={(e) => handleToggleFav(e, d.slug, d.title)}
+                  className="absolute top-3 right-3 h-9 w-9 rounded-full bg-aurora-bg-main/75 border border-aurora-border-default hover:border-aurora-accent-cyan flex items-center justify-center text-aurora-text-secondary hover:text-aurora-accent-cyan"
+                >
+                  <Heart className="h-4 w-4" />
+                </button>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                   <div>
                     <Badge tone="info" className="mb-1.5">{d.tag}</Badge>

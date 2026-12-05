@@ -8,6 +8,7 @@ const VIEWPORTS = [
   { name: "tablet-768", width: 768, height: 1024 },
   { name: "laptop-1280", width: 1280, height: 800 },
   { name: "desktop-1440", width: 1440, height: 900 },
+  { name: "wide-1920", width: 1920, height: 1080 },
 ];
 
 for (const vp of VIEWPORTS) {
@@ -74,6 +75,7 @@ test("end-to-end travel workflows: AI chat, itinerary, budget, live status, and 
   // 5. Tourist Guide & Accommodation
   await page.goto("/tourist-guide?destination=chennai", { waitUntil: "networkidle" });
   await expect(page.locator("body")).toContainText("Marina Beach");
+  await expect(page.locator("body")).toContainText("Fort St. George");
 
   await page.goto("/accommodation?destination=chennai", { waitUntil: "networkidle" });
   await expect(page.locator("body")).toContainText("Marina Horizon Suites");
