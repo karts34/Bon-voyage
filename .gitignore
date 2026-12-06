@@ -1,13 +1,41 @@
-﻿node_modules/
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/android/key.properties
+
+# JavaScript / Next.js
+node_modules/
 .next/
+.vercel/
+frontend/tsconfig.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+
+# Python
 .venv/
+venv/
 __pycache__/
-*.db
+*.py[cod]
 .pytest_cache/
-test-results/
-playwright-report/
-/.flutter-tmp/
-/login-cinematic.webp
+*.db
+*.sqlite
+*.sqlite3
+
+# Flutter / Android build artifacts
+**/.dart_tool/
+**/build/
 **/android/.gradle/
 **/android/local.properties
-frontend/tsconfig.tsbuildinfo
+/.flutter-tmp/
+
+# Local development media copy (production assets under frontend/public remain tracked)
+/login-cinematic.webp

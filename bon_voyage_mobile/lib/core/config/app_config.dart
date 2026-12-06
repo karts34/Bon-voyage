@@ -14,9 +14,9 @@ class AppConfig {
 
   static String get apiBaseUrl {
     if (_envApiBaseUrl.isNotEmpty) {
-      if (kReleaseMode && !_envApiBaseUrl.startsWith('https://')) {
+      if (kReleaseMode && !_isSafeProductionApiUrl(_envApiBaseUrl)) {
         throw StateError(
-          'Production builds require an HTTPS API_BASE_URL.',
+          'Production builds require a public HTTPS API_BASE_URL (not localhost or an emulator address).',
         );
       }
       return _envApiBaseUrl;
@@ -27,9 +27,20 @@ class AppConfig {
   }
 
   static void assertSafeReleaseConfig() {
-    if (kReleaseMode && !apiBaseUrl.startsWith('https://')) {
-      throw StateError('Production builds require an HTTPS API_BASE_URL.');
+    if (kReleaseMode && !_isSafeProductionApiUrl(apiBaseUrl)) {
+      throw StateError(
+        'Production builds require a public HTTPS API_BASE_URL (not localhost or an emulator address).',
+      );
     }
+  }
+
+  static bool _isSafeProductionApiUrl(String value) {
+    final uri = Uri.tryParse(value);
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        !const {'localhost', '127.0.0.1', '::1', '10.0.2.2'}
+            .contains(uri.host.toLowerCase());
   }
 
   static const String appName = 'BON VOYAGE';

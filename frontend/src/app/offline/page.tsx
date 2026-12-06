@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/layouts/AppShell";
 import { Button } from "@/components/ui/Button";
-import { MaintenanceNotice, OfflineNotice } from "@/components/ui/SystemStates";
+import { OfflineNotice } from "@/components/ui/SystemStates";
 
 export default function OfflinePage() {
   return (

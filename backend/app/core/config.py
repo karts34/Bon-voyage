@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import List
+from urllib.parse import urlsplit
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +29,9 @@ class Settings(BaseSettings):
     # Defaults to SQLite in local dev if DATABASE_URL isn't provided;
     # set postgresql+psycopg://... in production / Docker with PostGIS.
     DATABASE_URL: str = "sqlite:///./bonvoyage_dev.db"
+    DB_POOL_SIZE: int = 1
+    DB_MAX_OVERFLOW: int = 0
+    DB_POOL_RECYCLE_SECONDS: int = 1800
     REDIS_URL: str = ""
 
     # Optional Firebase Auth
@@ -62,6 +66,37 @@ class Settings(BaseSettings):
     @property
     def is_postgres(self) -> bool:
         return self.DATABASE_URL.startswith("postgresql")
+
+    def validate_production_configuration(self) -> None:
+        """Fail closed when a production deployment still has development defaults."""
+        if self.APP_ENV.lower() != "production":
+            return
+
+        problems = []
+        if self.DEBUG:
+            problems.append("DEBUG must be false")
+        if self.SECRET_KEY == "bon-voyage-dev-secret-change-in-production-32chars" or len(self.SECRET_KEY) < 32:
+            problems.append("SECRET_KEY must be a unique secret of at least 32 characters")
+        if not self.is_postgres:
+            problems.append("DATABASE_URL must point to hosted PostgreSQL")
+        origins = self.cors_origins_list
+        if not origins or any(
+            "*" in origin
+            or (urlsplit(origin).hostname or "").lower() in {"localhost", "127.0.0.1", "::1"}
+            for origin in origins
+        ):
+            problems.append("CORS_ORIGINS must list explicit production origins, without localhost or wildcards")
+        if any(
+            urlsplit(origin).scheme != "https"
+            or not urlsplit(origin).netloc
+            or urlsplit(origin).path not in {"", "/"}
+            or urlsplit(origin).query
+            or urlsplit(origin).fragment
+            for origin in origins
+        ):
+            problems.append("every production CORS origin must use HTTPS")
+        if problems:
+            raise RuntimeError("Invalid production configuration: " + "; ".join(problems))
 
 
 @lru_cache

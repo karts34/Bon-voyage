@@ -14,13 +14,17 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    logger.info("Initializing BON VOYAGE database schema and demonstration seed data...")
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_database(db)
-    finally:
-        db.close()
+    settings.validate_production_configuration()
+    if settings.APP_ENV.lower() != "production":
+        logger.info("Initializing local BON VOYAGE schema and demonstration seed data...")
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            seed_database(db)
+        finally:
+            db.close()
+    else:
+        logger.info("Production schema is managed by Alembic; demo seeding is disabled.")
     yield
     logger.info("Shutting down BON VOYAGE API.")
 

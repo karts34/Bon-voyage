@@ -24,6 +24,7 @@ import { JourneySearchPanel } from "@/components/transport/JourneySearchPanel";
 import { Button } from "@/components/ui/Button";
 import { Badge, Card, DataStatusBadge, GlassPanel } from "@/components/ui/Surface";
 import { useApp } from "@/stores/app-provider";
+import { apiRequest } from "@/lib/api";
 
 const TRANSPORT_MODES_PREVIEW = [
   { name: "Passenger Trains", desc: "Rail corridors & express options", img: "/images/transport/train.webp", mode: "train" },
@@ -76,18 +77,8 @@ export default function HomePage() {
       return;
     }
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1"}/favourites/${slug}`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("bv_access_token") || ""}`,
-          },
-        }
-      );
-      if (res.ok) {
-        pushToast({ title: `${title} saved to Favourites`, variant: "success" });
-      }
+      await apiRequest(`/favourites/${slug}`, { method: "POST" });
+      pushToast({ title: `${title} saved to Favourites`, variant: "success" });
     } catch {
       pushToast({ title: "Could not save favourite", variant: "error" });
     }

@@ -1,5 +1,31 @@
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1";
+const DEVELOPMENT_API_BASE = "http://localhost:8000/api/v1";
+
+/** API base URL is injected at build time. Production never falls back to localhost. */
+export function getApiBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (configured) {
+    const normalized = configured.replace(/\/$/, "");
+    if (process.env.NODE_ENV === "production") {
+      try {
+        const url = new URL(normalized);
+        const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+        if (
+          url.protocol !== "https:" ||
+          url.username !== "" ||
+          url.password !== "" ||
+          hostname.includes("*") ||
+          ["localhost", "127.0.0.1", "::1", "10.0.2.2"].includes(hostname)
+        ) {
+          return "";
+        }
+      } catch {
+        return "";
+      }
+    }
+    return normalized;
+  }
+  return process.env.NODE_ENV === "development" ? DEVELOPMENT_API_BASE : "";
+}
 
 export class ApiError extends Error {
   status: number;
@@ -34,8 +60,15 @@ export async function apiRequest<T>(
   }
 
   let response: Response;
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    throw new ApiError(
+      "BON VOYAGE API is not configured. Set NEXT_PUBLIC_API_BASE_URL to the deployed API URL.",
+      0
+    );
+  }
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    response = await fetch(`${apiBase}${path}`, {
       ...options,
       headers,
     });
