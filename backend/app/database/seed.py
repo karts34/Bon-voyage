@@ -478,7 +478,7 @@ def seed_database(db: Session, include_demo_accounts: bool = True) -> None:
         ("salem", "chennai", "bus", "tnstc_bus", "SETC / Multi-Axle Express Coach (Demo)", "07:30", "13:30", 360, 345.0, 350, 800, 0, 0, "Illustrative Estimate — Verify Operator", "Flexible Options", 0.75, "DEMONSTRATION"),
         ("salem", "chennai", "bus", "redbus_slot", "Overnight AC Sleeper Coach (Demo)", "22:30", "04:45", 375, 345.0, 520, 800, 0, 0, "Illustrative Estimate — Verify Operator", "Sleeper Comfort", 0.77, "DEMONSTRATION"),
         ("salem", "chennai", "car", "cab_partner", "NH48 Intercity Taxi / Personal Car (Demo)", "Flexible", "+4h 30m", 270, 342.0, 2500, 4000, 0, 0, "Illustrative Estimate — Door-to-Door", "More Flexibility", 0.92, "DEMONSTRATION"),
-        ("salem", "chennai", "flight", "airline_partner", "Air Corridor (Check Connections & Total Time)", "Varies", "Depends on Connections", 210, 340.0, 0, 0, 0, 1, "Varies — Connect Airline API", "Check Total Journey Time", 0.52, "DEMONSTRATION"),
+        ("salem", "chennai", "flight", "airline_partner", "Air Corridor (Check Connections & Total Time)", "Varies", "Check connections", 210, 340.0, 0, 0, 0, 1, "Varies — Connect Airline API", "Check Total Journey Time", 0.52, "DEMONSTRATION"),
 
         # CHENNAI -> SALEM reverse
         ("chennai", "salem", "train", "southern_railway", "Chennai Central–Salem SF Express (Demo)", "07:05", "12:25", 320, 340.0, 180, 400, 0, 0, "Illustrative Estimate — Verify IRCTC", "Budget Friendly", 0.85, "DEMONSTRATION"),
@@ -488,7 +488,7 @@ def seed_database(db: Session, include_demo_accounts: bool = True) -> None:
         # CHENNAI -> BENGALURU
         ("chennai", "bengaluru", "train", "southern_railway", "Shatabdi / Double Decker Rail (Demo)", "06:00", "11:00", 300, 362.0, 220, 1150, 0, 0, "Illustrative Estimate — Verify IRCTC", "Fast & Reliable", 0.88, "DEMONSTRATION"),
         ("chennai", "bengaluru", "bus", "redbus_slot", "Express Highway Volvo Coach (Demo)", "08:30", "15:00", 390, 350.0, 480, 1100, 0, 0, "Illustrative Estimate — Verify Operator", "Flexible Departures", 0.76, "DEMONSTRATION"),
-        ("chennai", "bengaluru", "flight", "airline_partner", "MAA → BLR Regional Hop (Demo Advisory)", "Varies", "Approx 1h + Airport Time", 180, 290.0, 2600, 5400, 0, 0, "Check Live Airline Fare", "Fastest Air Leg", 0.81, "DEMONSTRATION"),
+        ("chennai", "bengaluru", "flight", "airline_partner", "MAA → BLR Regional Hop (Demo Advisory)", "Varies", "Approx 1h + airport", 180, 290.0, 2600, 5400, 0, 0, "Check Live Airline Fare", "Fastest Air Leg", 0.81, "DEMONSTRATION"),
         ("chennai", "bengaluru", "car", "cab_partner", "Bengaluru Expressway Cab / Car (Demo)", "Flexible", "+5h 45m", 345, 348.0, 3400, 4800, 0, 0, "Illustrative Estimate", "Door-to-Door", 0.87, "DEMONSTRATION"),
 
         # BENGALURU -> MYSURU
