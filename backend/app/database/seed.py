@@ -24,7 +24,7 @@ from app.models.entities import (
 from app.security.auth import hash_password
 
 
-def seed_database(db: Session) -> None:
+def seed_database(db: Session, include_demo_accounts: bool = True) -> None:
     if db.query(UserRole).count() > 0:
         return
 
@@ -38,51 +38,54 @@ def seed_database(db: Session) -> None:
     db.flush()
 
     # 2. Demo Users (passwords hashed with bcrypt; never plaintext)
-    traveler = User(
-        email="traveler@bonvoyage.in",
-        hashed_password=hash_password("Traveler@BonVoyage2026!"),
-        role_name="traveler",
-        is_active=True,
-        is_verified=True,
-    )
-    admin = User(
-        email="admin@bonvoyage.in",
-        hashed_password=hash_password("Admin@BonVoyage2026!"),
-        role_name="admin",
-        is_active=True,
-        is_verified=True,
-    )
-    db.add_all([traveler, admin])
-    db.flush()
+    traveler = None
+    admin = None
+    if include_demo_accounts:
+        traveler = User(
+            email="traveler@bonvoyage.in",
+            hashed_password=hash_password("Traveler@BonVoyage2026!"),
+            role_name="traveler",
+            is_active=True,
+            is_verified=True,
+        )
+        admin = User(
+            email="admin@bonvoyage.in",
+            hashed_password=hash_password("Admin@BonVoyage2026!"),
+            role_name="admin",
+            is_active=True,
+            is_verified=True,
+        )
+        db.add_all([traveler, admin])
+        db.flush()
 
-    db.add_all([
-        UserProfile(
-            user_id=traveler.id,
-            full_name="Arjun Krishnan",
-            home_city="Salem",
-            preferred_language="en",
-            onboarding_completed=True,
-        ),
-        UserPreference(
-            user_id=traveler.id,
-            favourite_modes=["train", "metro", "bus"],
-            saved_locations=["salem", "chennai", "ooty"],
-            travel_style="balanced",
-        ),
-        UserProfile(
-            user_id=admin.id,
-            full_name="BON VOYAGE Operations Admin",
-            home_city="Chennai",
-            preferred_language="en",
-            onboarding_completed=True,
-        ),
-        UserPreference(
-            user_id=admin.id,
-            favourite_modes=["train", "flight"],
-            saved_locations=["chennai", "bengaluru"],
-            travel_style="fast",
-        ),
-    ])
+        db.add_all([
+            UserProfile(
+                user_id=traveler.id,
+                full_name="Arjun Krishnan",
+                home_city="Salem",
+                preferred_language="en",
+                onboarding_completed=True,
+            ),
+            UserPreference(
+                user_id=traveler.id,
+                favourite_modes=["train", "metro", "bus"],
+                saved_locations=["salem", "chennai", "ooty"],
+                travel_style="balanced",
+            ),
+            UserProfile(
+                user_id=admin.id,
+                full_name="BON VOYAGE Operations Admin",
+                home_city="Chennai",
+                preferred_language="en",
+                onboarding_completed=True,
+            ),
+            UserPreference(
+                user_id=admin.id,
+                favourite_modes=["train", "flight"],
+                saved_locations=["chennai", "bengaluru"],
+                travel_style="fast",
+            ),
+        ])
 
     # 3. Transport Modes
     modes = [
@@ -583,62 +586,63 @@ def seed_database(db: Session) -> None:
         RouteSegment(route_id=r3.id, sequence_order=2, mode_code="taxi", from_label="Chennai Railway Station", to_label="Hotel / Destination", from_lat=13.0827, from_lng=80.2750, to_lat=13.0500, to_lng=80.2824, duration_mins=30, distance_km=11.0, estimated_cost_inr=250, transfer_wait_mins=15, notes="Station taxi cab transfer"),
     ])
 
-    # 10. Sample Saved Trip & Notifications for Demo Traveler
-    trip = SavedTrip(
-        user_id=traveler.id,
-        title="Weekend Escape: Salem → Chennai",
-        origin_slug="salem",
-        destination_slug="chennai",
-        departure_date="2026-12-18",
-        return_date="2026-12-20",
-        passengers=2,
-        status="upcoming",
-        estimated_total_inr=4850,
-        selected_mode="train",
-        notes="Train + Metro multimodal plan saved from comparison.",
-    )
-    db.add(trip)
-    db.flush()
-    db.add(
-        TripSegment(
-            trip_id=trip.id,
-            sequence_order=1,
-            mode_code="train",
-            provider_name="Indian Railways / IRCTC (Demo Slot)",
-            from_location="Salem Junction",
-            to_location="MGR Chennai Central",
-            departure_time="06:15",
-            arrival_time="11:45",
-            estimated_cost_inr=560,
-            data_status="DEMONSTRATION",
+    if include_demo_accounts:
+        # 10. Sample Saved Trip & Notifications for Demo Traveler
+        trip = SavedTrip(
+            user_id=traveler.id,
+            title="Weekend Escape: Salem → Chennai",
+            origin_slug="salem",
+            destination_slug="chennai",
+            departure_date="2026-12-18",
+            return_date="2026-12-20",
+            passengers=2,
+            status="upcoming",
+            estimated_total_inr=4850,
+            selected_mode="train",
+            notes="Train + Metro multimodal plan saved from comparison.",
         )
-    )
+        db.add(trip)
+        db.flush()
+        db.add(
+            TripSegment(
+                trip_id=trip.id,
+                sequence_order=1,
+                mode_code="train",
+                provider_name="Indian Railways / IRCTC (Demo Slot)",
+                from_location="Salem Junction",
+                to_location="MGR Chennai Central",
+                departure_time="06:15",
+                arrival_time="11:45",
+                estimated_cost_inr=560,
+                data_status="DEMONSTRATION",
+            )
+        )
 
-    db.add_all([
-        Notification(
-            user_id=traveler.id,
-            title="Salem → Chennai Demonstration Plan Saved",
-            message="Your multimodal Train + Metro itinerary estimate is saved in My Trips. Verify live IRCTC availability before departure.",
-            category="reminder",
-        ),
-        Notification(
-            user_id=traveler.id,
-            title="Live Provider Status Notice",
-            message="Live railway and airline APIs are running in demonstration-estimate mode until partner keys are configured.",
-            category="info",
-        ),
-        AdminAuditLog(
-            admin_user_id=admin.id,
-            action="INITIAL_DEMO_SEED",
-            target_type="database",
-            target_id="seed_v1",
-            metadata_json={"destinations": 11, "schedules": len(schedules_seed)},
-        ),
-        SystemLog(
-            level="INFO",
-            component="seed",
-            message="Initialized BON VOYAGE demonstration catalog.",
-        ),
-    ])
+        db.add_all([
+            Notification(
+                user_id=traveler.id,
+                title="Salem → Chennai Demonstration Plan Saved",
+                message="Your multimodal Train + Metro itinerary estimate is saved in My Trips. Verify live IRCTC availability before departure.",
+                category="reminder",
+            ),
+            Notification(
+                user_id=traveler.id,
+                title="Live Provider Status Notice",
+                message="Live railway and airline APIs are running in demonstration-estimate mode until partner keys are configured.",
+                category="info",
+            ),
+            AdminAuditLog(
+                admin_user_id=admin.id,
+                action="INITIAL_DEMO_SEED",
+                target_type="database",
+                target_id="seed_v1",
+                metadata_json={"destinations": 11, "schedules": len(schedules_seed)},
+            ),
+            SystemLog(
+                level="INFO",
+                component="seed",
+                message="Initialized BON VOYAGE demonstration catalog.",
+            ),
+        ])
 
     db.commit()

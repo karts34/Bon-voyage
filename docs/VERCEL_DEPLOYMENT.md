@@ -23,7 +23,8 @@ This repository is prepared for two Vercel projects connected to the same GitHub
 - Dependency file: `requirements.txt`
 - Supported API health check: `/api/v1/health`
 - API docs: `/docs` and `/redoc`
-- Run Alembic migrations against the hosted database before routing traffic to a new deployment. Production app startup deliberately does not create tables or insert demonstration seed data.
+- Set `APP_ENV=preview` for the Preview environment and `APP_ENV=production` for Production. Both startup modes require secure database/CORS settings, run no DDL, and create no accounts.
+- Run Alembic migrations against the hosted database before routing traffic to a new deployment.
 
 Vercel's Python runtime supports ASGI applications such as FastAPI. Function execution is request-scoped and subject to configured plan duration, memory, file-descriptor, and package-bundle limits. This application currently performs its integrations in request handlers; do not add process-local durable queues, scheduled work, or persistent in-memory state to a serverless deployment.
 
@@ -34,12 +35,12 @@ Configure backend values only in the API project's encrypted environment setting
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `APP_NAME` | Optional | Defaults to `BON VOYAGE`; informational service name. |
-| `APP_ENV` | Yes | Set to `production` for production traffic. |
-| `DEBUG` | Yes | Set to `false`. Production startup rejects debug mode. |
+| `APP_ENV` | Yes | Set to `preview` for Preview and `production` for Production; both use migration-managed schemas and strict deployment checks. |
+| `DEBUG` | Yes | Set to `false`. Preview and Production startup reject debug mode. |
 | `API_V1_PREFIX` | Optional | Defaults to `/api/v1`; keep this aligned with the frontend base URL. |
 | `SECRET_KEY` | Yes | Unique random secret, at least 32 characters; never reuse the example or expose it to the browser. |
 | `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | Optional | JWT signing algorithm and expiry; retain the supported algorithm and review expiry for the production authentication policy. |
-| `DATABASE_URL` | Yes | Managed PostgreSQL URL using the existing `postgresql+psycopg://` driver form; database must be reachable from the function and provide PostGIS if the selected schema requires it. Use the provider's pooled connection URL when available. |
+| `DATABASE_URL` | Yes | Managed PostgreSQL URL using the existing `postgresql+psycopg://` driver form; use a pooled URL for Vercel runtime if the provider offers one. The checked-in schema has no spatial columns, so PostGIS is not currently required. |
 | `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `DB_POOL_RECYCLE_SECONDS` | Optional | Defaults are conservative per function process (`1`, `0`, and `1800`) for serverless Postgres connections; adjust based on the database pooler and measured concurrency. |
 | `CORS_ORIGINS` | Yes | Comma-separated exact HTTPS frontend origins (for example, the actual production Vercel domain and approved custom domain); no wildcard, localhost, or preview wildcard. |
 | `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` | Conditional | Required only if Firebase authentication is enabled. Store the private key only in the backend project. |
@@ -62,16 +63,41 @@ The root `.env.example` contains placeholders and local-development defaults onl
 
 ## Database deployment
 
-No hosted PostgreSQL endpoint or credentials are present in this workspace, so an actual connection cannot be tested here. Provision a PostgreSQL service with PostGIS support, restrict network access to the API deployment where possible, and use the provider's serverless/pooler connection string if offered. Back up any existing data before migration. Apply the existing Alembic revision from `backend/` using the production `DATABASE_URL`:
+No hosted PostgreSQL endpoint or credentials are present in this workspace, so an actual connection cannot be tested here. Create a new managed PostgreSQL database for Preview. The schema does not use PostGIS, so a standard PostgreSQL free tier is sufficient. Use the provider's pooled connection string for the Vercel runtime if available. Apply the existing Alembic revision from `backend/` only after confirming the target database name:
 
 ```powershell
 Set-Location 'D:\BON VOYAGE\backend'
-alembic upgrade head
+\.venv\Scripts\python.exe -c "from sqlalchemy import create_engine, text; from app.core.config import get_settings; e=create_engine(get_settings().DATABASE_URL); c=e.connect(); print(c.execute(text('SELECT current_database()')).scalar()); c.close(); e.dispose()"
+\.venv\Scripts\python.exe -m alembic upgrade head
 ```
 
-The existing migration is preserved. The production API no longer calls `create_all()` or seeds sample records on cold start; development continues to initialize and seed its local database.
+If the provider's pooler uses transaction pooling and does not support DDL through it, use its direct connection for migrations and the pooled connection for the running API. Keep both values in the ignored local `backend/.env` and encrypted Vercel Preview settings, never in Git or chat.
 
-The current `seed_database()` routine also creates fixed demonstration traveler and administrator accounts, so production startup intentionally does not call it. A newly migrated production database will therefore have empty application tables until an explicitly reviewed content import is prepared. Do not run the demo seeder against production; prepare real reference content and a separate safe initialization process before expecting populated destination, route, and accommodation catalogs.
+The existing migration is preserved. Preview and Production API startup never calls `create_all()` and never seeds records or fixed demo accounts; local development retains its existing setup.
+
+The regular `seed_database()` routine can create fixed demonstration traveler and administrator accounts, so it must not run in Preview or Production. Preview can instead use the explicit `APP_ENV=preview` catalog seeder, which refuses to run against a non-empty database and inserts no users or demo admin account. Its schedules, accommodations, and schematic routes carry `DEMONSTRATION` status; they are illustrative estimates, not live provider data. Do not run this seeder in Production. A newly migrated Production database remains empty until reviewed real reference content is imported.
+
+After verifying the Preview database is the new, empty project database and applying migrations, run the demo catalog seeder locally with the Preview connection available only in the local `backend/.env` file (which is ignored by Git):
+
+```powershell
+Set-Location 'D:\BON VOYAGE\backend'
+\.venv\Scripts\python.exe -m alembic upgrade head
+$env:APP_ENV = 'preview'
+\.venv\Scripts\python.exe -m app.database.seed_preview_catalog
+```
+
+The local `backend/.env` should contain the Preview-only `DATABASE_URL`, a unique `SECRET_KEY` of at least 32 characters, `DEBUG=false`, and an exact HTTPS `CORS_ORIGINS` value. Do not put credentials in shell history, Git, screenshots, or chat. The seeder refuses to proceed if user, role, location, transport-mode, or accommodation rows already exist.
+
+## Account connection sequence
+
+1. Sign in to Vercel with the GitHub account that owns `karts34/Bon-voyage`. Install the Vercel GitHub app for this repository only.
+2. Create a Neon project on its Free plan, choose a region near the API function region, and keep paid upgrades disabled. Neon currently advertises its Free plan at $0 with capped compute, storage, and egress; treat it as Preview capacity, not a production availability guarantee.
+3. Copy the Neon connection string from its Connect panel. Add it to local `backend/.env` and the API project's Preview environment only. Never add it to the frontend project.
+4. Verify the target database, apply migrations, then explicitly run `python -m app.database.seed_preview_catalog` for clearly labeled demo catalog content.
+5. In Vercel, import the same repository twice: `bon-voyage-api` with Root Directory `backend`, and `bon-voyage` with Root Directory `frontend`. Do not promote either project to Production.
+6. Deploy the backend Preview and note its actual HTTPS URL. Set frontend Preview `NEXT_PUBLIC_API_BASE_URL` to that URL plus `/api/v1`, then deploy the frontend Preview.
+7. Copy the actual frontend Preview origin into backend Preview `CORS_ORIGINS` and redeploy the backend. Verify CORS preflight and API requests using the actual URLs.
+8. Leave Production environment variables and the Production branch unchanged. Production promotion still requires separate approval.
 
 ## Flutter API configuration
 

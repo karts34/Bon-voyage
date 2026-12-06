@@ -68,8 +68,8 @@ class Settings(BaseSettings):
         return self.DATABASE_URL.startswith("postgresql")
 
     def validate_production_configuration(self) -> None:
-        """Fail closed when a production deployment still has development defaults."""
-        if self.APP_ENV.lower() != "production":
+        """Fail closed when Preview or Production has development defaults."""
+        if self.APP_ENV.lower() not in {"preview", "production"}:
             return
 
         problems = []
@@ -96,7 +96,10 @@ class Settings(BaseSettings):
         ):
             problems.append("every production CORS origin must use HTTPS")
         if problems:
-            raise RuntimeError("Invalid production configuration: " + "; ".join(problems))
+            raise RuntimeError(
+                f"Invalid {self.APP_ENV.lower()} deployment configuration: "
+                + "; ".join(problems)
+            )
 
 
 @lru_cache

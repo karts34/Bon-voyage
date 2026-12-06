@@ -1,9 +1,13 @@
 import pytest
 from unittest.mock import Mock
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.database.seed import seed_database
 from app.database.session import Base
 from app.main import app
+from app.models.entities import AccommodationRecord, Location, TransportSchedule, User, UserRole
 
 
 def production_settings(**overrides):
@@ -40,9 +44,12 @@ def test_production_configuration_rejects_unsafe_values(key, value, message):
 
 
 @pytest.mark.asyncio
-async def test_production_lifespan_does_not_create_schema_or_seed_demo_data(monkeypatch):
+@pytest.mark.parametrize("environment", ["preview", "production"])
+async def test_deployment_lifespan_does_not_create_schema_or_seed_accounts(
+    monkeypatch, environment
+):
     settings = get_settings()
-    monkeypatch.setattr(settings, "APP_ENV", "production")
+    monkeypatch.setattr(settings, "APP_ENV", environment)
     monkeypatch.setattr(settings, "DEBUG", False)
     monkeypatch.setattr(settings, "SECRET_KEY", "a-distinct-production-secret-at-least-32-chars")
     monkeypatch.setattr(
@@ -65,3 +72,22 @@ async def test_production_lifespan_does_not_create_schema_or_seed_demo_data(monk
 
     create_all.assert_not_called()
     seed.assert_not_called()
+
+
+def test_preview_catalog_seed_has_no_fixed_users_and_labels_demo_content(tmp_path):
+    preview_engine = create_engine(f"sqlite:///{tmp_path / 'preview.db'}")
+    Base.metadata.create_all(bind=preview_engine)
+    try:
+        with Session(preview_engine) as db:
+            seed_database(db, include_demo_accounts=False)
+            assert db.query(User).count() == 0
+            assert db.query(UserRole).count() > 0
+            assert db.query(Location).count() > 0
+            assert db.query(AccommodationRecord).count() > 0
+            assert db.query(TransportSchedule).count() > 0
+            assert {
+                row.data_status
+                for row in db.query(TransportSchedule).all()
+            } == {"DEMONSTRATION"}
+    finally:
+        preview_engine.dispose()
