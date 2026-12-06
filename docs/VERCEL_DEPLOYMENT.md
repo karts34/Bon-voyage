@@ -90,14 +90,19 @@ The local `backend/.env` should contain the Preview-only `DATABASE_URL`, a uniqu
 
 ## Account connection sequence
 
-1. Sign in to Vercel with the GitHub account that owns `karts34/Bon-voyage`. Install the Vercel GitHub app for this repository only.
+The Git integration defaults the Production Branch to `main` when that branch exists. A push to the configured branch creates a Production deployment. To honor the separate Production approval, create each Vercel project first without importing Git, and set its Production Branch to the unused name `production-release-approval-required` before connecting the repository. Do not create or push that branch. Vercel documents that commits on all other branches are Preview deployments. This prevents `main` from being treated as the production release branch during Preview setup.
+
+1. Sign in to Vercel with the GitHub account that owns `karts34/Bon-voyage`. Use Vercel's GitHub app authorization for this repository only.
 2. Create a Neon project on its Free plan, choose a region near the API function region, and keep paid upgrades disabled. Neon currently advertises its Free plan at $0 with capped compute, storage, and egress; treat it as Preview capacity, not a production availability guarantee.
-3. Copy the Neon connection string from its Connect panel. Add it to local `backend/.env` and the API project's Preview environment only. Never add it to the frontend project.
-4. Verify the target database, apply migrations, then explicitly run `python -m app.database.seed_preview_catalog` for clearly labeled demo catalog content.
-5. In Vercel, import the same repository twice: `bon-voyage-api` with Root Directory `backend`, and `bon-voyage` with Root Directory `frontend`. Do not promote either project to Production.
-6. Deploy the backend Preview and note its actual HTTPS URL. Set frontend Preview `NEXT_PUBLIC_API_BASE_URL` to that URL plus `/api/v1`, then deploy the frontend Preview.
-7. Copy the actual frontend Preview origin into backend Preview `CORS_ORIGINS` and redeploy the backend. Verify CORS preflight and API requests using the actual URLs.
-8. Leave Production environment variables and the Production branch unchanged. Production promotion still requires separate approval.
+3. Create the Vercel projects without connecting Git: `bon-voyage-api` with Root Directory `backend`, and `bon-voyage` with Root Directory `frontend`. Before connecting Git, set each project's Production Branch to `production-release-approval-required`. Keep the Production environment unconfigured and do not deploy with `--prod` or promote any deployment.
+4. Configure the API project's Preview environment: `APP_ENV=preview`, `DEBUG=false`, a unique `SECRET_KEY`, the Neon PostgreSQL `DATABASE_URL`, and one explicit HTTPS `CORS_ORIGINS` value. Store values in Vercel's encrypted settings only. Add the database URL only to the API project, never the frontend.
+5. Verify the new database target, apply the existing Alembic migrations, then explicitly run `python -m app.database.seed_preview_catalog` for clearly labeled demo catalog content. This seeder creates no users or demo administrator.
+6. Connect both projects to `karts34/Bon-voyage` in Project Settings → Git. Set Root Directory to `backend` for the API and `frontend` for the web project. Authorize only this repository in GitHub. Ensure `vercel-preview-prep` is treated as a Preview branch. Do not change the Production Branch placeholder.
+7. Set the frontend Preview `NEXT_PUBLIC_API_BASE_URL` to the actual HTTPS API project URL plus `/api/v1`. Set it before triggering the frontend Preview build. Deploy the API and frontend from `vercel-preview-prep`, and note their actual deployment URLs.
+8. Set backend Preview `CORS_ORIGINS` to the exact HTTPS origin of the deployed frontend Preview (no path, wildcard, or trailing route), then redeploy the backend Preview. Verify CORS preflight and API requests using the actual URLs.
+9. Leave the Production environment unconfigured and the Production Branch set to the unused placeholder. Production promotion still requires separate approval.
+
+If Vercel's current UI requires connecting a Git repository as part of project creation and cannot set the Production Branch before an initial deployment, stop before clicking **Deploy**. Use the Vercel CLI to create an unconnected project, configure its Production Branch in the dashboard, and only then connect Git. Never import `main` in a way that creates an unapproved Production deployment.
 
 ## Flutter API configuration
 
@@ -112,7 +117,7 @@ Do not replace the development emulator defaults with an invented endpoint. The 
 ## Before enabling production traffic
 
 1. Connect each project to the existing repository and set its root directory as above; do not force-push or replace the GitHub repository.
-2. Provision hosted PostgreSQL/PostGIS and (if needed) managed Redis, then apply Alembic migrations.
+2. Provision hosted PostgreSQL (PostGIS is not currently needed) and, if needed, managed Redis, then apply Alembic migrations.
 3. Populate the backend and frontend environment variables with actual values. Restrict `CORS_ORIGINS` to the exact deployed site origins.
 4. Deploy Preview first. Verify `/api/v1/health`, browser CORS preflight, login/auth flows, search, comparison, modules and images against that preview and real services.
 5. Review Vercel build/function logs and provider limits, then explicitly approve production promotion/public access.
