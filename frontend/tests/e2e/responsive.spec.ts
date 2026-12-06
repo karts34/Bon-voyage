@@ -80,12 +80,12 @@ test("end-to-end travel workflows: AI chat, itinerary, budget, live status, and 
   await page.goto("/accommodation?destination=chennai", { waitUntil: "networkidle" });
   await expect(page.locator("body")).toContainText("Marina Horizon Suites");
 
-  // 6. Demo Traveler Login -> Dashboard
+  // 6. Production auth stays real; guest access remains available without demo credentials.
   await page.goto("/login", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /Use Demo Traveller/i }).click();
-  await page.getByRole("button", { name: /^Login$/i }).click();
-  await page.waitForURL("**/dashboard", { timeout: 10000 });
-  await expect(page.locator("h1")).toContainText("Good Morning");
+  await expect(page.getByRole("button", { name: /Use Demo Traveller/i })).toHaveCount(0);
+  await page.getByRole("button", { name: /Continue as Guest/i }).click();
+  await page.waitForURL("**/", { timeout: 10000 });
+  await expect(page.locator("h1")).toContainText("One Journey");
 
   // 7. Route Planner zoom controls
   await page.goto("/route-planner?from=salem&to=chennai", { waitUntil: "networkidle" });

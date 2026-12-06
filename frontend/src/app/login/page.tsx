@@ -110,16 +110,18 @@ export default function LoginPage() {
             />
 
             <div className="flex min-h-11 items-center justify-between gap-2 text-[13px] font-semibold sm:text-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("traveler@bonvoyage.in");
-                  setPassword("Traveler@BonVoyage2026!");
-                }}
-                className="min-h-11 rounded px-1 text-left text-[#35D5F2] transition-colors hover:text-[#54E8FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#54E8FF]"
-              >
-                Use Demo Traveller
-              </button>
+              {process.env.NODE_ENV === "development" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail("traveler@bonvoyage.in");
+                    setPassword("Traveler@BonVoyage2026!");
+                  }}
+                  className="min-h-11 rounded px-1 text-left text-[#35D5F2] transition-colors hover:text-[#54E8FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#54E8FF]"
+                >
+                  Use Demo Traveller
+                </button>
+              )}
               <Link
                 href="/forgot-password"
                 className="min-h-11 rounded px-1 text-right leading-[44px] text-[#8FCBFF] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#54E8FF]"
