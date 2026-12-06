@@ -23,7 +23,7 @@ class _ItineraryPlannerScreenState
     extends ConsumerState<ItineraryPlannerScreen> {
   late String _destination;
   int _days = 3;
-  int _travellers = 1;
+  final int _travellers = 1;
   String _style = 'Balanced';
   int _selectedDayIndex = 0;
   bool _loading = true;
@@ -206,7 +206,7 @@ class _ItineraryPlannerScreenState
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _days,
+                              initialValue: _days,
                               decoration:
                                   const InputDecoration(labelText: 'Duration'),
                               items: [1, 2, 3, 5]
@@ -222,7 +222,7 @@ class _ItineraryPlannerScreenState
                           const SizedBox(width: 10),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: _style,
+                              initialValue: _style,
                               decoration:
                                   const InputDecoration(labelText: 'Style'),
                               items: ['Budget', 'Balanced', 'Comfort']

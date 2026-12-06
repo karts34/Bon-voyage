@@ -6,3 +6,8 @@ __pycache__/
 .pytest_cache/
 test-results/
 playwright-report/
+/.flutter-tmp/
+/login-cinematic.webp
+**/android/.gradle/
+**/android/local.properties
+frontend/tsconfig.tsbuildinfo

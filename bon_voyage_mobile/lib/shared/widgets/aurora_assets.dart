@@ -54,12 +54,25 @@ class AuroraAssetImage extends StatelessWidget {
   });
 
   String _resolveAssetPath(String raw) {
-    if (raw.startsWith('assets/')) return raw;
-    if (raw.startsWith('/images/')) return 'assets$raw';
-    if (raw.startsWith('/brand/')) {
+    final normalized = raw.trim();
+    const legacyMap = {
+      '/images/hotels/luxury.svg': 'assets/images/hotels/hotel-premium.webp',
+      '/images/hotels/boutique.svg': 'assets/images/hotels/hotel-standard.webp',
+      '/images/hotels/budget.svg': 'assets/images/hotels/hotel-budget.webp',
+      '/images/hero/hero-ecosystem.jpg': 'assets/images/hero/hero-transport-mobile.webp',
+    };
+    if (legacyMap.containsKey(normalized)) return legacyMap[normalized]!;
+    if (normalized.startsWith('assets/')) return normalized;
+    if (normalized.startsWith('/images/')) {
+      final upgraded = normalized
+          .replaceAll('.jpg', '.webp')
+          .replaceAll('.svg', '.webp');
+      return 'assets$upgraded';
+    }
+    if (normalized.startsWith('/brand/')) {
       return 'assets/branding/bon_voyage_logo.png';
     }
-    return 'assets/images/destinations/chennai.jpg';
+    return 'assets/images/destinations/chennai.webp';
   }
 
   @override

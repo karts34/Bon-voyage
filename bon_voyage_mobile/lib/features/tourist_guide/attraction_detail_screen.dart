@@ -37,7 +37,8 @@ class AttractionDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(attraction.name, style: AppTypography.heading(size: 22)),
                 const SizedBox(height: 6),
-                Text(attraction.description, style: AppTypography.body(size: 13)),
+                Text(attraction.description,
+                    style: AppTypography.body(size: 13)),
                 const Divider(height: 24, color: AppColors.borderDefault),
                 _DetailLine('Opening Hours', attraction.openingHoursNote),
                 _DetailLine(
@@ -78,24 +79,36 @@ class _DetailLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 130,
-            child: Text(label,
-                style: AppTypography.body(
-                    size: 12, color: AppColors.textMuted)),
-          ),
-          Expanded(
-            child: Text(value,
-                style: AppTypography.body(
-                    size: 13, color: AppColors.textPrimary)),
-          ),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.25;
+        final compact = constraints.maxWidth < 420 || largeText;
+        final labelText = Text(
+          label,
+          style: AppTypography.body(size: 12, color: AppColors.textMuted),
+        );
+        final valueText = Text(
+          value,
+          style: AppTypography.body(size: 13, color: AppColors.textPrimary),
+        );
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: compact
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [labelText, const SizedBox(height: 2), valueText],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(width: 130, child: labelText),
+                    const SizedBox(width: 8),
+                    Expanded(child: valueText),
+                  ],
+                ),
+        );
+      },
     );
   }
 }

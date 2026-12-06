@@ -19,8 +19,8 @@ class HotelsScreen extends ConsumerStatefulWidget {
 class _HotelsScreenState extends ConsumerState<HotelsScreen> {
   late String _destination;
   String? _tier;
-  int _guests = 2;
-  int _rooms = 1;
+  final int _guests = 2;
+  final int _rooms = 1;
   bool _loading = true;
   String? _error;
   List<StayModel> _stays = [];

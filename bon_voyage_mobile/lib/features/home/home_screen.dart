@@ -184,7 +184,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   fit: StackFit.expand,
                   children: [
                     const AuroraAssetImage(
-                      webOrAssetPath: 'assets/images/hero/hero-ecosystem.jpg',
+                      webOrAssetPath:
+                          'assets/images/hero/hero-transport-mobile.webp',
                       fit: BoxFit.cover,
                     ),
                     Container(
@@ -245,9 +246,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     avatar: Icon(
                       icon,
                       size: 16,
-                      color: active
-                          ? AppColors.textPrimary
-                          : AppColors.cyan,
+                      color: active ? AppColors.textPrimary : AppColors.cyan,
                     ),
                     label: Text(label),
                     backgroundColor: AppColors.bgCard,
@@ -325,8 +324,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           icon: Icons.group_outlined,
                           label:
                               '$_passengers ${_passengers == 1 ? 'Traveller' : 'Travellers'}',
-                          onTap: () => setState(() =>
-                              _passengers = _passengers >= 6 ? 1 : _passengers + 1),
+                          onTap: () => setState(() => _passengers =
+                              _passengers >= 6 ? 1 : _passengers + 1),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -338,8 +337,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               : '≤ ${FormatUtils.inr(_budgetCeiling!)}',
                           onTap: () {
                             const opts = [null, 1000, 3000, 5000, 10000];
-                            final nextIdx =
-                                (opts.indexOf(_budgetCeiling) + 1) % opts.length;
+                            final nextIdx = (opts.indexOf(_budgetCeiling) + 1) %
+                                opts.length;
                             setState(() => _budgetCeiling = opts[nextIdx]);
                           },
                         ),
@@ -357,60 +356,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             const SizedBox(height: 18),
 
-            // 8 Quick Service Tiles
-            Text('Travel Intelligence Tools',
-                style: AppTypography.heading(size: 17)),
-            const SizedBox(height: 10),
-            GridView.count(
-              crossAxisCount: 4,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 0.92,
-              children: [
-                _QuickServiceTile(
-                  icon: Icons.compare_arrows_rounded,
-                  label: 'Compare',
-                  onTap: () => context.go('/compare'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.alt_route_rounded,
-                  label: 'Routes',
-                  onTap: () => context.push('/routes'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.auto_awesome,
-                  label: 'AI Guide',
-                  onTap: () => context.go('/ai'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.pie_chart_outline_rounded,
-                  label: 'Budget',
-                  onTap: () => context.push('/budget'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.museum_outlined,
-                  label: 'Guide',
-                  onTap: () => context.push('/guide/chennai'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.hotel_outlined,
-                  label: 'Hotels',
-                  onTap: () => context.push('/hotels'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.event_note_outlined,
-                  label: 'Itinerary',
-                  onTap: () => context.push('/itinerary'),
-                ),
-                _QuickServiceTile(
-                  icon: Icons.sensors_outlined,
-                  label: 'Live Status',
-                  onTap: () => context.push('/live-status'),
-                ),
-              ],
-            ),
+            // Travel Intelligence Tools — responsive 4 × 2 desktop / 2 × 4 mobile.
+            const TravelIntelligenceToolsSection(),
             const SizedBox(height: 18),
 
             // Explore Destinations Horizontal Carousel
@@ -607,7 +554,8 @@ class _CitySelectorTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label,
-                style: AppTypography.body(size: 11, color: AppColors.textMuted)),
+                style:
+                    AppTypography.body(size: 11, color: AppColors.textMuted)),
             const SizedBox(height: 2),
             Text(
               value,
@@ -654,7 +602,8 @@ class _MetaPill extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.body(size: 11, color: AppColors.textPrimary),
+                style:
+                    AppTypography.body(size: 11, color: AppColors.textPrimary),
               ),
             ),
           ],
@@ -664,40 +613,378 @@ class _MetaPill extends StatelessWidget {
   }
 }
 
-class _QuickServiceTile extends StatelessWidget {
+class _ToolCardData {
   final IconData icon;
   final String label;
+  final String description;
+  final String image;
   final VoidCallback onTap;
 
-  const _QuickServiceTile({
+  const _ToolCardData({
     required this.icon,
     required this.label,
+    required this.description,
+    required this.image,
     required this.onTap,
   });
+}
+
+class TravelIntelligenceToolsSection extends StatelessWidget {
+  const TravelIntelligenceToolsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-      radius: 14,
-      onTap: onTap,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: AppColors.cyan, size: 22),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.body(
-              size: 11,
-              color: AppColors.textPrimary,
-              weight: FontWeight.w600,
+    final tools = [
+      _ToolCardData(
+        icon: Icons.compare_arrows_rounded,
+        label: 'Compare',
+        description:
+            'Compare prices, time and options across train, bus, flight and more.',
+        image: 'assets/images/onboarding/onboarding-transport.webp',
+        onTap: () => context.go('/compare'),
+      ),
+      _ToolCardData(
+        icon: Icons.alt_route_rounded,
+        label: 'Routes',
+        description:
+            'Find the best and smartest travel routes with multiple options.',
+        image: 'assets/images/illustrations/hero-globe.jpg',
+        onTap: () => context.push('/routes'),
+      ),
+      _ToolCardData(
+        icon: Icons.auto_awesome,
+        label: 'AI Guide',
+        description:
+            'Get AI-powered travel recommendations, tips and local insights.',
+        image: 'assets/images/onboarding/onboarding-ai.webp',
+        onTap: () => context.go('/ai'),
+      ),
+      _ToolCardData(
+        icon: Icons.pie_chart_outline_rounded,
+        label: 'Budget',
+        description: 'Plan, optimize and manage your travel budget smartly.',
+        image: 'assets/images/hotels/hotel-budget.webp',
+        onTap: () => context.push('/budget'),
+      ),
+      _ToolCardData(
+        icon: Icons.museum_outlined,
+        label: 'Guide',
+        description:
+            'Explore top tourist places, attractions and travel guides.',
+        image: 'assets/images/attractions/kapaleeshwarar.webp',
+        onTap: () => context.push('/guide/chennai'),
+      ),
+      _ToolCardData(
+        icon: Icons.hotel_outlined,
+        label: 'Hotels',
+        description:
+            'Discover and book best hotels, resorts and stays for your trip.',
+        image: 'assets/images/hotels/resort.webp',
+        onTap: () => context.push('/hotels'),
+      ),
+      _ToolCardData(
+        icon: Icons.event_note_outlined,
+        label: 'Itinerary',
+        description:
+            'Create a personalized day-by-day travel plan with AI assistance.',
+        image: 'assets/images/onboarding/onboarding-explore.webp',
+        onTap: () => context.push('/itinerary'),
+      ),
+      _ToolCardData(
+        icon: Icons.sensors_outlined,
+        label: 'Live Status',
+        description:
+            'Get real-time updates on trains, buses, flights and travel alerts.',
+        image: 'assets/images/transport/flight.webp',
+        onTap: () => context.push('/live-status'),
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= 900 ? 4 : 2;
+        final ratio = columns == 2 && width < 600
+            ? 0.66
+            : width >= 1200
+                ? 0.94
+                : 0.86;
+        final titleSize = width >= 900 ? 25.0 : 20.0;
+
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1560),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 4,
+                      height: titleSize + 4,
+                      decoration: BoxDecoration(
+                        gradient: AppGradients.aurora,
+                        borderRadius: BorderRadius.circular(4),
+                        boxShadow: [
+                          BoxShadow(
+                            color:
+                                AppColors.auroraViolet.withValues(alpha: 0.7),
+                            blurRadius: 12,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          text: 'Travel Intelligence ',
+                          style: AppTypography.heading(size: titleSize),
+                          children: [
+                            TextSpan(
+                              text: 'Tools',
+                              style: AppTypography.heading(
+                                size: titleSize,
+                                color: AppColors.cyan,
+                              ),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                GridView.builder(
+                  itemCount: tools.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: width >= 900 ? 14 : 10,
+                    mainAxisSpacing: width >= 900 ? 14 : 10,
+                    childAspectRatio: ratio,
+                  ),
+                  itemBuilder: (context, index) => _TravelToolCard(
+                    data: tools[index],
+                    compact: width < 600,
+                  ),
+                ),
+              ],
             ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _TravelToolCard extends StatelessWidget {
+  final _ToolCardData data;
+  final bool compact;
+
+  const _TravelToolCard({required this.data, required this.compact});
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(compact ? 18 : 22);
+    return Semantics(
+      button: true,
+      label: '${data.label}: ${data.description}',
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: AppGradients.aurora,
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.neonBlue.withValues(alpha: 0.22),
+              blurRadius: 14,
+              spreadRadius: 0.5,
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(1.2),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Material(
+            color: AppColors.bgCard,
+            child: InkWell(
+              onTap: data.onTap,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final imageHeight = constraints.maxHeight * 0.46;
+                  final inset = compact ? 10.0 : 14.0;
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Positioned.fill(
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: imageHeight,
+                              width: double.infinity,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  AuroraAssetImage(
+                                    webOrAssetPath: data.image,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Color(0x0005091B),
+                                          Color(0xAA05091B),
+                                          AppColors.bgCard,
+                                        ],
+                                        stops: [0.35, 0.78, 1],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: Padding(
+                                padding:
+                                    EdgeInsets.fromLTRB(inset, 2, inset, inset),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Container(
+                                          width: compact ? 34 : 42,
+                                          height: compact ? 34 : 42,
+                                          decoration: BoxDecoration(
+                                            gradient:
+                                                AppGradients.primaryButton,
+                                            borderRadius:
+                                                BorderRadius.circular(11),
+                                            border: Border.all(
+                                              color: AppColors.neonCyan
+                                                  .withValues(alpha: 0.65),
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: AppColors.auroraViolet
+                                                    .withValues(alpha: 0.38),
+                                                blurRadius: 10,
+                                              ),
+                                            ],
+                                          ),
+                                          child: Icon(
+                                            data.icon,
+                                            color: AppColors.textPrimary,
+                                            size: compact ? 19 : 24,
+                                          ),
+                                        ),
+                                        SizedBox(width: compact ? 8 : 12),
+                                        Expanded(
+                                          child: Text(
+                                            data.label,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTypography.heading(
+                                              size: compact ? 16 : 21,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: compact ? 6 : 8),
+                                    Expanded(
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Expanded(
+                                            child: Padding(
+                                              padding: EdgeInsets.only(
+                                                bottom: compact ? 2 : 4,
+                                              ),
+                                              child: Text(
+                                                data.description,
+                                                maxLines: compact ? 4 : 3,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: AppTypography.body(
+                                                  size: compact ? 12 : 15,
+                                                  color:
+                                                      AppColors.textSecondary,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: compact ? 6 : 10),
+                                          _ToolArrowButton(compact: compact),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 2,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: AppGradients.aurora,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.cyan.withValues(alpha: 0.8),
+                                blurRadius: 12,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ToolArrowButton extends StatelessWidget {
+  final bool compact;
+
+  const _ToolArrowButton({required this.compact});
+
+  @override
+  Widget build(BuildContext context) {
+    final diameter = compact ? 34.0 : 42.0;
+    return Container(
+      width: diameter,
+      height: diameter,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.electricBlue.withValues(alpha: 0.48),
+        border: Border.all(color: AppColors.cyan.withValues(alpha: 0.75)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.electricBlue.withValues(alpha: 0.55),
+            blurRadius: 12,
           ),
         ],
       ),
+      child: Icon(Icons.arrow_forward_rounded,
+          color: AppColors.textPrimary, size: compact ? 20 : 24),
     );
   }
 }

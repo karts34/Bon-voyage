@@ -59,7 +59,8 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
             notes: 'Contingency buffer'),
       ];
 
-  int get _estimatedTotal => (_transport + _stay + _food + _sightseeing + _others).round();
+  int get _estimatedTotal =>
+      (_transport + _stay + _food + _sightseeing + _others).round();
   int get _remaining => _totalBudget.round() - _estimatedTotal;
 
   Future<void> _optimizeWithAi() async {
@@ -69,12 +70,12 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
     });
     try {
       final res = await ref.read(travelRepositoryProvider).optimizeBudget(
-        origin: 'salem',
-        destination: 'chennai',
-        totalBudgetInr: _totalBudget.round(),
-        days: _days,
-        passengers: _passengers,
-      );
+            origin: 'salem',
+            destination: 'chennai',
+            totalBudgetInr: _totalBudget.round(),
+            days: _days,
+            passengers: _passengers,
+          );
       if (!mounted) return;
       setState(() {
         _serverResult = res;
@@ -89,7 +90,8 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
           if (c.contains('other')) _others = item.amountInr.toDouble();
         }
         _loading = false;
-        _statusMsg = 'AI budget optimization applied for $_days days / $_passengers traveller(s).';
+        _statusMsg =
+            'AI budget optimization applied for $_days days / $_passengers traveller(s).';
       });
     } catch (e) {
       if (!mounted) return;
@@ -122,12 +124,27 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Total Budget', style: AppTypography.body(size: 13)),
-                    const DataStatusBadge(status: 'ESTIMATED'),
-                  ],
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final largeText =
+                        MediaQuery.textScalerOf(context).scale(1) > 1.25;
+                    final compact = constraints.maxWidth < 420 || largeText;
+                    final title = Text(
+                      'Total Budget',
+                      style: AppTypography.body(size: 13),
+                    );
+                    const status = DataStatusBadge(status: 'ESTIMATED');
+                    if (compact) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [title, const SizedBox(height: 6), status],
+                      );
+                    }
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [title, status],
+                    );
+                  },
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -145,34 +162,49 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
                     _totalBudget = v;
                   }),
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DropdownButtonFormField<int>(
-                        value: _days,
-                        decoration: const InputDecoration(labelText: 'Days'),
-                        items: [1, 2, 3, 4, 5, 7]
-                            .map((d) => DropdownMenuItem(
-                                value: d, child: Text('$d days')))
-                            .toList(),
-                        onChanged: (v) => setState(() => _days = v ?? 3),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: DropdownButtonFormField<int>(
-                        value: _passengers,
-                        decoration:
-                            const InputDecoration(labelText: 'Travellers'),
-                        items: [1, 2, 3, 4, 5, 6]
-                            .map((p) => DropdownMenuItem(
-                                value: p, child: Text('$p person(s)')))
-                            .toList(),
-                        onChanged: (v) =>
-                            setState(() => _passengers = v ?? 1),
-                      ),
-                    ),
-                  ],
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final largeText =
+                        MediaQuery.textScalerOf(context).scale(1) > 1.25;
+                    final compact = constraints.maxWidth < 460 || largeText;
+                    final days = DropdownButtonFormField<int>(
+                      isExpanded: true,
+                      initialValue: _days,
+                      decoration: const InputDecoration(labelText: 'Days'),
+                      items: [1, 2, 3, 4, 5, 7]
+                          .map((d) => DropdownMenuItem(
+                              value: d, child: Text('$d days')))
+                          .toList(),
+                      onChanged: (v) => setState(() => _days = v ?? 3),
+                    );
+                    final travellers = DropdownButtonFormField<int>(
+                      isExpanded: true,
+                      initialValue: _passengers,
+                      decoration:
+                          const InputDecoration(labelText: 'Travellers'),
+                      items: [1, 2, 3, 4, 5, 6]
+                          .map((p) => DropdownMenuItem(
+                              value: p, child: Text('$p person(s)')))
+                          .toList(),
+                      onChanged: (v) => setState(() => _passengers = v ?? 1),
+                    );
+                    if (compact) {
+                      return Column(
+                        children: [
+                          days,
+                          const SizedBox(height: 10),
+                          travellers,
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        Expanded(child: days),
+                        const SizedBox(width: 10),
+                        Expanded(child: travellers),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
@@ -192,16 +224,17 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: (_remaining >= 0
-                            ? AppColors.success
-                            : AppColors.error)
-                        .withValues(alpha: 0.14),
+                    color:
+                        (_remaining >= 0 ? AppColors.success : AppColors.error)
+                            .withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final largeText =
+                          MediaQuery.textScalerOf(context).scale(1) > 1.25;
+                      final compact = constraints.maxWidth < 520 || largeText;
+                      final amountLabel = Text(
                         _remaining >= 0
                             ? 'Remaining Budget: ${FormatUtils.inr(_remaining)}'
                             : 'Over Budget by ${FormatUtils.inr(_remaining.abs())}',
@@ -211,12 +244,42 @@ class _BudgetOptimizerScreenState extends ConsumerState<BudgetOptimizerScreen> {
                               : AppColors.error,
                           fontWeight: FontWeight.w700,
                         ),
-                      ),
-                      Text(
-                        '${FormatUtils.inr(perPerson)}/pax • ${FormatUtils.inr(dailyCost)}/day',
-                        style: AppTypography.body(size: 11),
-                      ),
-                    ],
+                      );
+                      final metrics = Wrap(
+                        spacing: 14,
+                        runSpacing: 4,
+                        children: [
+                          Text(
+                            '${FormatUtils.inr(perPerson)}/pax',
+                            style: AppTypography.body(size: 11),
+                          ),
+                          Text(
+                            '${FormatUtils.inr(dailyCost)}/day',
+                            style: AppTypography.body(size: 11),
+                          ),
+                        ],
+                      );
+
+                      if (compact) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            amountLabel,
+                            const SizedBox(height: 6),
+                            metrics,
+                          ],
+                        );
+                      }
+
+                      return Row(
+                        children: [
+                          Expanded(child: amountLabel),
+                          const SizedBox(width: 12),
+                          metrics,
+                        ],
+                      );
+                    },
                   ),
                 ),
               ],

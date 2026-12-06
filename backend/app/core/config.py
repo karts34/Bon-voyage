@@ -19,7 +19,11 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGINS: str = (
+        "http://localhost:3000,http://127.0.0.1:3000,"
+        "http://localhost:8085,http://127.0.0.1:8085,"
+        "http://localhost:8086,http://127.0.0.1:8086"
+    )
 
     # Defaults to SQLite in local dev if DATABASE_URL isn't provided;
     # set postgresql+psycopg://... in production / Docker with PostGIS.

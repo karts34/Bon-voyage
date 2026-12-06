@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/networking/api_client.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_typography.dart';
-import '../../shared/models/travel_models.dart';
 import '../../shared/widgets/aurora_assets.dart';
 import '../../shared/widgets/aurora_buttons.dart';
 import '../../shared/widgets/aurora_surfaces.dart';
@@ -43,9 +44,13 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
     ('all', 'All'),
     ('train', 'Train'),
     ('bus', 'Bus'),
-    ('car', 'Car / Taxi'),
     ('flight', 'Flight'),
     ('metro', 'Metro'),
+    ('car', 'Car'),
+    ('taxi', 'Taxi'),
+    ('bike', 'Bike'),
+    ('auto', 'Auto'),
+    ('ferry', 'Ferry'),
   ];
 
   static const _sorts = [
@@ -86,7 +91,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Could not load transport comparison from API: $e';
+        _error = ref.read(apiClientProvider).mapError(e).message;
       });
     }
   }
@@ -94,18 +99,23 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
   String _imageForMode(String mode) {
     switch (mode.toLowerCase()) {
       case 'bus':
-        return 'assets/images/transport/bus.jpg';
+        return 'assets/images/transport/bus.webp';
       case 'flight':
-        return 'assets/images/transport/flight.jpg';
+        return 'assets/images/transport/flight.webp';
       case 'car':
+        return 'assets/images/transport/car.webp';
       case 'taxi':
-        return 'assets/images/transport/car.svg';
+        return 'assets/images/transport/taxi.webp';
       case 'metro':
-        return 'assets/images/transport/metro.svg';
+        return 'assets/images/transport/metro.webp';
       case 'bike':
-        return 'assets/images/transport/bike.svg';
+        return 'assets/images/transport/bike.webp';
+      case 'auto':
+        return 'assets/images/transport/auto.webp';
+      case 'ferry':
+        return 'assets/images/transport/ferry.webp';
       default:
-        return 'assets/images/transport/train.jpg';
+        return 'assets/images/transport/train.webp';
     }
   }
 
@@ -182,8 +192,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
 
     return AuroraScaffold(
       appBar: AuroraAppBar(
-        title:
-            '${_cap(widget.origin)} → ${_cap(widget.destination)}',
+        title: '${_cap(widget.origin)} → ${_cap(widget.destination)}',
         actions: [
           IconButton(
             onPressed: _openFilterSheet,
@@ -242,7 +251,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                       final active = _sortBy == code;
                       return ChoiceChip(
                         selected: active,
-                        label: Text(label, style: const TextStyle(fontSize: 12)),
+                        label:
+                            Text(label, style: const TextStyle(fontSize: 12)),
                         selectedColor: AppColors.auroraViolet,
                         backgroundColor: AppColors.bgSecondary,
                         onSelected: (_) {
@@ -261,12 +271,24 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             child: _loading
                 ? const Padding(
                     padding: EdgeInsets.all(16),
-                    child: LoadingSkeleton(count: 4),
+                    child: LoadingSkeleton(count: 1),
                   )
                 : _error != null
                     ? Padding(
                         padding: const EdgeInsets.all(16),
-                        child: ErrorState(message: _error!, onRetry: _fetch),
+                        child: _ComparisonErrorState(
+                          message: _error!,
+                          onRetry: _fetch,
+                          onSearch: () => context.go(
+                            Uri(
+                              path: '/search',
+                              queryParameters: {
+                                'origin': widget.origin,
+                                'destination': widget.destination,
+                              },
+                            ).toString(),
+                          ),
+                        ),
                       )
                     : RefreshIndicator(
                         onRefresh: _fetch,
@@ -284,9 +306,16 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                                         const Icon(Icons.auto_awesome,
                                             color: AppColors.cyan, size: 18),
                                         const SizedBox(width: 8),
-                                        Text('BON VOYAGE AI Recommendation',
-                                            style:
-                                                AppTypography.heading(size: 15)),
+                                        Expanded(
+                                          child: Text(
+                                            'BON VOYAGE AI Recommendation',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTypography.heading(
+                                              size: 15,
+                                            ),
+                                          ),
+                                        ),
                                       ],
                                     ),
                                     const SizedBox(height: 6),
@@ -321,8 +350,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: GlassCard(
                                     highlighted: r.badges.isNotEmpty,
-                                    onTap: () =>
-                                        context.push('/compare/detail', extra: r),
+                                    onTap: () => context.push('/compare/detail',
+                                        extra: r),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -356,7 +385,14 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                                                         ),
                                                       ),
                                                       Text(
-                                                        '${FormatUtils.inr(o.priceMinInr)} - ${FormatUtils.inr(o.priceMaxInr)}',
+                                                        o.priceMinInr == 0 &&
+                                                                o.priceMaxInr ==
+                                                                    0
+                                                            ? 'Varies'
+                                                            : '${FormatUtils.inr(o.priceMinInr)} - ${FormatUtils.inr(o.priceMaxInr)}',
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
                                                         style: const TextStyle(
                                                           color: AppColors.cyan,
                                                           fontWeight:
@@ -371,14 +407,14 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                                                     '${o.serviceName} • ${o.providerName}',
                                                     style: AppTypography.body(
                                                       size: 12,
-                                                      color: AppColors.textMuted,
+                                                      color:
+                                                          AppColors.textMuted,
                                                     ),
                                                   ),
                                                   const SizedBox(height: 6),
                                                   Row(
                                                     children: [
-                                                      const Icon(
-                                                          Icons.schedule,
+                                                      const Icon(Icons.schedule,
                                                           size: 14,
                                                           color:
                                                               AppColors.cyan),
@@ -395,7 +431,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                                                         o.transfersCount == 0
                                                             ? 'Direct'
                                                             : '${o.transfersCount} transfer',
-                                                        style: AppTypography.body(
+                                                        style:
+                                                            AppTypography.body(
                                                           size: 12,
                                                           color: AppColors
                                                               .textSecondary,
@@ -503,4 +540,83 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
 
   String _cap(String s) =>
       s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+}
+
+class _ComparisonErrorState extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+  final VoidCallback onSearch;
+
+  const _ComparisonErrorState({
+    required this.message,
+    required this.onRetry,
+    required this.onSearch,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: GlassCard(
+            highlighted: true,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      gradient: AppGradients.primaryButton,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.auroraViolet.withValues(alpha: 0.3),
+                          blurRadius: 14,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.cloud_off_rounded,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Transport options could not load',
+                  style: AppTypography.heading(size: 18),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  message,
+                  style: AppTypography.body(
+                    size: 13,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                AuroraButton(
+                  label: 'Try Again',
+                  icon: Icons.refresh_rounded,
+                  onPressed: onRetry,
+                ),
+                const SizedBox(height: 10),
+                SecondaryButton(
+                  label: 'Return to Search',
+                  icon: Icons.search_rounded,
+                  expanded: true,
+                  onPressed: onSearch,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -130,24 +130,48 @@ class _TouristGuideScreenState extends ConsumerState<TouristGuideScreen> {
                       const SizedBox(height: 12),
                       Text(dest.title, style: AppTypography.heading(size: 24)),
                       const SizedBox(height: 4),
-                      Text(dest.description, style: AppTypography.body(size: 13)),
+                      Text(dest.description,
+                          style: AppTypography.body(size: 13)),
                       const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          SecondaryButton(
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final largeText =
+                              MediaQuery.textScalerOf(context).scale(1) > 1.25;
+                          final compact =
+                              constraints.maxWidth < 520 || largeText;
+                          final findStays = SecondaryButton(
                             label: 'Find Stays',
                             icon: Icons.hotel_outlined,
-                            onPressed: () =>
-                                context.push('/hotels?destination=${dest.slug}'),
-                          ),
-                          const SizedBox(width: 8),
-                          AuroraButton(
+                            expanded: compact,
+                            onPressed: () => context
+                                .push('/hotels?destination=${dest.slug}'),
+                          );
+                          final plan = AuroraButton(
                             label: 'Plan Itinerary',
-                            expanded: false,
+                            expanded: compact,
                             onPressed: () => context
                                 .push('/itinerary?destination=${dest.slug}'),
-                          ),
-                        ],
+                          );
+
+                          if (compact) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                findStays,
+                                const SizedBox(height: 8),
+                                plan,
+                              ],
+                            );
+                          }
+
+                          return Row(
+                            children: [
+                              findStays,
+                              const SizedBox(width: 8),
+                              plan,
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 16),
                     ],
@@ -216,8 +240,8 @@ class _TouristGuideScreenState extends ConsumerState<TouristGuideScreen> {
                         (a) => Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: GlassCard(
-                            onTap: () =>
-                                context.push('/guide/attraction/${a.id}', extra: a),
+                            onTap: () => context
+                                .push('/guide/attraction/${a.id}', extra: a),
                             child: Row(
                               children: [
                                 ClipRRect(

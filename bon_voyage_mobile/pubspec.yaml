@@ -19,7 +19,7 @@ dependencies:
   flutter_svg: ^2.0.10+1
   fl_chart: ^0.69.2
   google_fonts: ^6.2.1
-  intl: ^0.19.0
+  intl: ^0.20.2
   shimmer: ^3.0.0
   connectivity_plus: ^6.1.0
   geolocator: ^13.0.2
@@ -37,9 +37,14 @@ flutter:
 
   assets:
     - assets/branding/
+    - assets/branding/bon-voyage-official.webp
+    - assets/icons/
     - assets/images/hero/
     - assets/images/transport/
     - assets/images/destinations/
+    - assets/images/attractions/
     - assets/images/hotels/
     - assets/images/onboarding/
+    - assets/images/backgrounds/
+    - assets/images/backgrounds/login-cinematic.webp
     - assets/images/illustrations/

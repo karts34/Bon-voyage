@@ -60,7 +60,7 @@ export default function RegisterPage() {
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-aurora-bg-main">
       <div className="relative hidden lg:flex flex-col justify-between p-10 bg-aurora-hero overflow-hidden border-r border-aurora-border-default">
         <Image
-          src="/images/transport/flight.jpg"
+          src="/images/transport/flight.webp"
           alt="BON VOYAGE twilight airplane flight"
           fill
           className="object-cover opacity-35"

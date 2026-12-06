@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/app_config.dart';
 import '../storage/local_storage.dart';
@@ -59,23 +60,57 @@ class ApiClient {
   ApiException mapError(Object error) {
     if (error is DioException) {
       final status = error.response?.statusCode;
-      final data = error.response?.data;
-      if (data is Map && data['detail'] != null) {
-        return ApiException(data['detail'].toString(), status);
+      if (kDebugMode) {
+        debugPrint(
+          '[API] ${error.requestOptions.method} '
+          '${error.requestOptions.uri.path} failed: '
+          '${error.type.name}${status == null ? '' : ' (HTTP $status)'}.',
+        );
       }
       if (error.type == DioExceptionType.connectionError ||
-          error.type == DioExceptionType.connectionTimeout) {
+          error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
         return ApiException(
-          'Cannot reach BON VOYAGE API (${AppConfig.apiBaseUrl}). Ensure the FastAPI server is running.',
+          'Could not connect to BON VOYAGE services. Check your connection and try again.',
           0,
         );
       }
+      if (status == 401) {
+        return ApiException(
+            'Your session has expired. Please sign in again.', status);
+      }
+      if (status == 403) {
+        return ApiException(
+            'You do not have access to this travel information.', status);
+      }
+      if (status == 404) {
+        return ApiException(
+            'We could not find the requested travel information.', status);
+      }
+      if (status == 400 || status == 422) {
+        return ApiException(
+            'Some trip details need checking. Review them and try again.',
+            status);
+      }
+      if (status == 429) {
+        return ApiException(
+            'Too many requests right now. Please try again shortly.', status);
+      }
+      if (status != null && status >= 500) {
+        return ApiException(
+            'Travel services are temporarily unavailable. Please try again.',
+            status);
+      }
       return ApiException(
-        error.message ?? 'Network request failed.',
-        status,
-      );
+          'The travel request could not be completed. Please try again.',
+          status);
     }
-    return ApiException(error.toString());
+    if (kDebugMode) {
+      debugPrint('[API] Request failed with ${error.runtimeType}.');
+    }
+    return ApiException(
+        'Something went wrong while loading travel information. Please try again.');
   }
 }
 

@@ -88,7 +88,9 @@ class AuroraScaffold extends StatelessWidget {
             stops: [0.0, 0.35],
           ),
         ),
-        child: SafeArea(bottom: false, child: body),
+        // Respect the persistent navigation shell's inset so the last list
+        // item and form controls can scroll clear of the bottom bar.
+        child: SafeArea(child: body),
       ),
       bottomNavigationBar: bottomNavigationBar,
       floatingActionButton: floatingActionButton,
@@ -295,7 +297,8 @@ class EmptyState extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: 16),
-            AuroraButton(label: actionLabel!, onPressed: onAction, expanded: false),
+            AuroraButton(
+                label: actionLabel!, onPressed: onAction, expanded: false),
           ],
         ],
       ),
@@ -328,7 +331,8 @@ class ErrorState extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Request Notice',
-                  style: AppTypography.heading(size: 15, color: AppColors.textPrimary),
+                  style: AppTypography.heading(
+                      size: 15, color: AppColors.textPrimary),
                 ),
               ),
             ],
@@ -337,7 +341,8 @@ class ErrorState extends StatelessWidget {
           Text(message, style: AppTypography.body(size: 13)),
           if (onRetry != null) ...[
             const SizedBox(height: 12),
-            SecondaryButton(label: 'Retry', icon: Icons.refresh, onPressed: onRetry),
+            SecondaryButton(
+                label: 'Retry', icon: Icons.refresh, onPressed: onRetry),
           ],
         ],
       ),
@@ -372,7 +377,8 @@ class OfflineBanner extends StatelessWidget {
           if (onOpenSaved != null)
             TextButton(
               onPressed: onOpenSaved,
-              child: const Text('Saved', style: TextStyle(color: AppColors.cyan)),
+              child:
+                  const Text('Saved', style: TextStyle(color: AppColors.cyan)),
             ),
         ],
       ),
@@ -447,12 +453,15 @@ Future<bool> showConfirmationDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.textMuted)),
+          child: const Text('Cancel',
+              style: TextStyle(color: AppColors.textMuted)),
         ),
         ElevatedButton(
-          style: ElevatedButton.styleFrom(backgroundColor: AppColors.electricBlue),
+          style:
+              ElevatedButton.styleFrom(backgroundColor: AppColors.electricBlue),
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(confirmLabel, style: const TextStyle(color: AppColors.textPrimary)),
+          child: Text(confirmLabel,
+              style: const TextStyle(color: AppColors.textPrimary)),
         ),
       ],
     ),

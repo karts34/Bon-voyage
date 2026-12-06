@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 /// Environment configuration injected via --dart-define.
-/// Android emulator uses 10.0.2.2 to reach host localhost:8000.
+/// Android emulator uses 10.0.2.2 to reach host localhost:8000. For a physical
+/// Android device, set API_BASE_URL to the development computer's LAN address;
+/// localhost on the phone refers to the phone itself.
 class AppConfig {
   AppConfig._();
 
@@ -19,7 +21,15 @@ class AppConfig {
       }
       return _envApiBaseUrl;
     }
-    return 'http://10.0.2.2:8000/api/v1';
+    return kIsWeb
+        ? 'http://127.0.0.1:8000/api/v1'
+        : 'http://10.0.2.2:8000/api/v1';
+  }
+
+  static void assertSafeReleaseConfig() {
+    if (kReleaseMode && !apiBaseUrl.startsWith('https://')) {
+      throw StateError('Production builds require an HTTPS API_BASE_URL.');
+    }
   }
 
   static const String appName = 'BON VOYAGE';

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
-import '../../shared/models/travel_models.dart';
 import '../../shared/widgets/aurora_assets.dart';
 import '../../shared/widgets/aurora_buttons.dart';
 import '../../shared/widgets/aurora_surfaces.dart';

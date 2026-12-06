@@ -99,22 +99,24 @@ class ItineraryDayItem {
 
   factory ItineraryDayItem.fromJson(Map<String, dynamic> json) {
     return ItineraryDayItem(
-      timeSlot: json['time_slot']?.toString() ?? '09:00 AM',
+      timeSlot: json['slot']?.toString() ?? json['time_slot']?.toString() ?? '09:00 AM',
       title: json['title']?.toString() ?? '',
-      category: json['category']?.toString() ?? 'sightseeing',
-      location: json['location']?.toString() ?? '',
+      category: json['activity_type']?.toString() ?? json['category']?.toString() ?? 'sightseeing',
+      location: json['location_label']?.toString() ?? json['location']?.toString() ?? '',
       estimatedCostInr: (json['estimated_cost_inr'] as num?)?.toInt() ?? 0,
-      notes: json['notes']?.toString() ?? '',
+      notes: json['description']?.toString() ?? json['notes']?.toString() ?? '',
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'time_slot': timeSlot,
+  Map<String, dynamic> toJson({int sequenceOrder = 1}) => {
+        'sequence_order': sequenceOrder,
+        'slot': timeSlot,
+        'activity_type': category,
         'title': title,
-        'category': category,
-        'location': location,
+        'description': notes,
+        'duration_mins': 90,
         'estimated_cost_inr': estimatedCostInr,
-        'notes': notes,
+        'location_label': location,
       };
 }
 
@@ -134,10 +136,12 @@ class ItineraryDayPlan {
   factory ItineraryDayPlan.fromJson(Map<String, dynamic> json) {
     return ItineraryDayPlan(
       dayNumber: (json['day_number'] as num?)?.toInt() ?? 1,
-      theme: json['theme']?.toString() ?? 'City Discovery',
+      theme: json['theme_title']?.toString() ?? json['theme']?.toString() ?? 'City Discovery',
       estimatedDayCostInr:
-          (json['estimated_day_cost_inr'] as num?)?.toInt() ?? 0,
-      items: (json['items'] as List? ?? [])
+          (json['estimated_daily_cost_inr'] as num?)?.toInt() ??
+              (json['estimated_day_cost_inr'] as num?)?.toInt() ??
+              0,
+      items: (json['activities'] as List? ?? json['items'] as List? ?? [])
           .map((e) =>
               ItineraryDayItem.fromJson((e as Map).cast<String, dynamic>()))
           .toList(),
@@ -146,9 +150,12 @@ class ItineraryDayPlan {
 
   Map<String, dynamic> toJson() => {
         'day_number': dayNumber,
-        'theme': theme,
-        'estimated_day_cost_inr': estimatedDayCostInr,
-        'items': items.map((e) => e.toJson()).toList(),
+        'theme_title': theme,
+        'estimated_daily_cost_inr': estimatedDayCostInr,
+        'activities': List.generate(
+          items.length,
+          (i) => items[i].toJson(sequenceOrder: i + 1),
+        ),
       };
 }
 
@@ -187,7 +194,9 @@ class ItineraryPlanModel {
       daysCount: (json['days_count'] as num?)?.toInt() ?? parsedDays.length,
       travellersCount: (json['travellers_count'] as num?)?.toInt() ?? 1,
       travelStyle: json['travel_style']?.toString() ?? 'Balanced',
-      totalEstimatedInr: (json['total_estimated_inr'] as num?)?.toInt() ?? 0,
+      totalEstimatedInr: (json['estimated_total_inr'] as num?)?.toInt() ??
+          (json['total_estimated_inr'] as num?)?.toInt() ??
+          0,
       dataStatus: json['data_status']?.toString() ?? 'ESTIMATED',
       days: parsedDays,
     );
@@ -196,12 +205,11 @@ class ItineraryPlanModel {
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
+        'origin_slug': 'salem',
         'destination_slug': destinationSlug,
         'days_count': daysCount,
-        'travellers_count': travellersCount,
-        'travel_style': travelStyle,
-        'total_estimated_inr': totalEstimatedInr,
-        'data_status': dataStatus,
+        'budget_inr': totalEstimatedInr > 0 ? totalEstimatedInr : 10000,
+        'estimated_total_inr': totalEstimatedInr,
         'days': days.map((e) => e.toJson()).toList(),
       };
 }
@@ -299,14 +307,31 @@ class TravelRepository {
     int? maxPriceInr,
     String? departureDate,
   }) async {
+    final defaultDate = DateTime.now()
+        .add(const Duration(days: 2))
+        .toIso8601String()
+        .split('T')
+        .first;
+    final mappedSort = switch (sortBy) {
+      'cheapest' => 'price_asc',
+      'fastest' => 'duration_asc',
+      'fewest_transfers' => 'transfers_asc',
+      _ => 'recommended',
+    };
+    final mappedProfile = switch (sortBy) {
+      'cheapest' => 'cheapest',
+      'fastest' => 'fastest',
+      _ => 'balanced',
+    };
     final res = await _api.dio.post('/journeys/compare', data: {
-      'origin': origin,
-      'destination': destination,
-      'mode': mode,
-      'sort_by': sortBy,
-      'passengers': passengers,
+      'origin_slug': origin.toLowerCase(),
+      'destination_slug': destination.toLowerCase(),
+      'departure_date': departureDate ?? defaultDate,
+      'passengers_adults': passengers,
+      'preference_profile': mappedProfile,
+      'sort_by': mappedSort,
+      if (mode != 'all') 'preferred_modes': [mode],
       if (maxPriceInr != null) 'max_price_inr': maxPriceInr,
-      if (departureDate != null) 'departure_date': departureDate,
     });
     final existing = await _storage.getRecentSearches();
     final entry = '${origin.toLowerCase()}->${destination.toLowerCase()}';
@@ -327,9 +352,8 @@ class TravelRepository {
     bool multimodalOnly = false,
   }) async {
     final res = await _api.dio.post('/routes/plan', data: {
-      'origin': origin,
-      'destination': destination,
-      'multimodal_only': multimodalOnly,
+      'origin_slug': origin.toLowerCase(),
+      'destination_slug': destination.toLowerCase(),
     });
     return RoutePlanBundle.fromJson((res.data as Map).cast<String, dynamic>());
   }
@@ -343,12 +367,18 @@ class TravelRepository {
     Map<String, int>? customAllocations,
   }) async {
     final res = await _api.dio.post('/budget/optimize', data: {
-      'origin': origin,
-      'destination': destination,
       'total_budget_inr': totalBudgetInr,
       'days': days,
       'passengers': passengers,
-      if (customAllocations != null) 'allocations': customAllocations,
+      'round_trip': true,
+      if (customAllocations != null)
+        'overrides': customAllocations.entries
+            .map((e) => {
+                  'category': e.key,
+                  'amount_inr': e.value,
+                  'value_source': 'user_entered',
+                })
+            .toList(),
     });
     final model = BudgetResponseModel.fromJson(
         (res.data as Map).cast<String, dynamic>());
@@ -399,7 +429,9 @@ class TravelRepository {
     });
     final list = res.data is List
         ? res.data as List
-        : ((res.data as Map)['stays'] as List? ?? []);
+        : ((res.data as Map)['accommodations'] as List? ??
+            (res.data as Map)['stays'] as List? ??
+            []);
     return list
         .map((e) => StayModel.fromJson((e as Map).cast<String, dynamic>()))
         .toList();
@@ -418,11 +450,12 @@ class TravelRepository {
     int? budgetInr,
   }) async {
     final res = await _api.dio.post('/itineraries/generate', data: {
-      'destination': destination,
-      'days': days,
-      'travellers': travellers,
-      'travel_style': travelStyle,
-      if (budgetInr != null) 'budget_inr': budgetInr,
+      'origin_slug': 'salem',
+      'destination_slug': destination.toLowerCase(),
+      'days_count': days,
+      'passengers': travellers,
+      'budget_inr': budgetInr ?? 10000,
+      'preferred_mode': travelStyle == 'Comfort' ? 'car' : 'train',
     });
     final plan = ItineraryPlanModel.fromJson(
         (res.data as Map).cast<String, dynamic>());
@@ -474,16 +507,16 @@ class TravelRepository {
   }
 
   Future<BookingRedirectBundle> prepareBookingRedirect({
-    required String providerName,
+    required String providerCode,
     required String journeySummary,
     required int estimatedPriceInr,
-    required String destinationWebsite,
+    required String targetUrl,
   }) async {
     final res = await _api.dio.post('/bookings/redirect', data: {
-      'provider_name': providerName,
+      'provider_code': providerCode,
       'journey_summary': journeySummary,
       'estimated_price_inr': estimatedPriceInr,
-      'destination_website': destinationWebsite,
+      'target_url': targetUrl,
     });
     return BookingRedirectBundle.fromJson(
         (res.data as Map).cast<String, dynamic>());

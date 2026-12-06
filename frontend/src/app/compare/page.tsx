@@ -80,14 +80,15 @@ interface CompareResponse {
 }
 
 const MODE_IMAGE_MAP: Record<string, string> = {
-  train: "/images/transport/train.jpg",
-  bus: "/images/transport/bus.jpg",
-  flight: "/images/transport/flight.jpg",
-  metro: "/images/transport/metro.svg",
-  car: "/images/transport/car.svg",
-  taxi: "/images/transport/car.svg",
-  auto: "/images/transport/car.svg",
-  bike: "/images/transport/bike.svg",
+  train: "/images/transport/train.webp",
+  bus: "/images/transport/bus.webp",
+  flight: "/images/transport/flight.webp",
+  metro: "/images/transport/metro.webp",
+  car: "/images/transport/car.webp",
+  taxi: "/images/transport/taxi.webp",
+  auto: "/images/transport/auto.webp",
+  bike: "/images/transport/bike.webp",
+  ferry: "/images/transport/ferry.webp",
 };
 
 function CompareContent() {
@@ -513,7 +514,7 @@ function CompareContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-12">
                     <div className="relative sm:col-span-4 h-40 sm:h-auto bg-aurora-bg-secondary">
                       <Image
-                        src={MODE_IMAGE_MAP[opt.mode_code] || "/images/transport/train.jpg"}
+                        src={MODE_IMAGE_MAP[opt.mode_code] || "/images/transport/train.webp"}
                         alt={opt.mode_label}
                         fill
                         sizes="(max-width: 640px) 100vw, 25vw"

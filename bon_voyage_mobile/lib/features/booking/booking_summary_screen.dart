@@ -30,11 +30,13 @@ class _BookingSummaryScreenState extends ConsumerState<BookingSummaryScreen> {
     try {
       final res =
           await ref.read(travelRepositoryProvider).prepareBookingRedirect(
-                providerName: widget.option.bookingProvider,
+                providerCode: widget.option.providerCode.isNotEmpty
+                    ? widget.option.providerCode
+                    : 'irctc',
                 journeySummary:
                     '${widget.option.modeLabel}: ${widget.option.originName} → ${widget.option.destinationName}',
                 estimatedPriceInr: widget.option.priceMinInr,
-                destinationWebsite: widget.option.bookingUrl,
+                targetUrl: widget.option.bookingUrl,
               );
       setState(() {
         _handoff = res;

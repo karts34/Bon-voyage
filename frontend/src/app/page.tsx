@@ -26,24 +26,24 @@ import { Badge, Card, DataStatusBadge, GlassPanel } from "@/components/ui/Surfac
 import { useApp } from "@/stores/app-provider";
 
 const TRANSPORT_MODES_PREVIEW = [
-  { name: "Passenger Trains", desc: "Rail corridors & express options", img: "/images/transport/train.jpg", mode: "train" },
-  { name: "Intercity Buses", desc: "State & luxury sleeper coaches", img: "/images/transport/bus.jpg", mode: "bus" },
-  { name: "Flights", desc: "Domestic air & connection checks", img: "/images/transport/flight.jpg", mode: "flight" },
-  { name: "Urban Metro", desc: "First & last-mile city rail", img: "/images/transport/metro.svg", mode: "metro" },
-  { name: "Cars & Taxis", desc: "Door-to-door flexible travel", img: "/images/transport/car.svg", mode: "car" },
-  { name: "Motorcycles", desc: "Scenic two-wheeler touring", img: "/images/transport/bike.svg", mode: "bike" },
+  { name: "Passenger Trains", desc: "Rail corridors & express options", img: "/images/transport/train.webp", mode: "train" },
+  { name: "Intercity Buses", desc: "State & luxury sleeper coaches", img: "/images/transport/bus.webp", mode: "bus" },
+  { name: "Flights", desc: "Domestic air & connection checks", img: "/images/transport/flight.webp", mode: "flight" },
+  { name: "Urban Metro", desc: "First & last-mile city rail", img: "/images/transport/metro.webp", mode: "metro" },
+  { name: "Cars & Taxis", desc: "Door-to-door flexible travel", img: "/images/transport/car.webp", mode: "car" },
+  { name: "Motorcycles", desc: "Scenic two-wheeler touring", img: "/images/transport/bike.webp", mode: "bike" },
 ];
 
 const FEATURED_DESTINATIONS = [
-  { slug: "ooty", title: "Ooty", state: "Tamil Nadu", tag: "Nilgiri Hills", img: "/images/destinations/ooty.jpg" },
-  { slug: "chennai", title: "Chennai", state: "Tamil Nadu", tag: "Coastal City", img: "/images/destinations/chennai.jpg" },
-  { slug: "kodaikanal", title: "Kodaikanal", state: "Tamil Nadu", tag: "Pine & Lakes", img: "/images/destinations/kodaikanal.jpg" },
-  { slug: "madurai", title: "Madurai", state: "Tamil Nadu", tag: "Temple Heritage", img: "/images/destinations/madurai.jpg" },
-  { slug: "coimbatore", title: "Coimbatore", state: "Tamil Nadu", tag: "Western Ghats", img: "/images/destinations/coimbatore.svg" },
-  { slug: "mysuru", title: "Mysuru", state: "Karnataka", tag: "Royal Palaces", img: "/images/destinations/mysuru.svg" },
-  { slug: "bengaluru", title: "Bengaluru", state: "Karnataka", tag: "Metro & Parks", img: "/images/destinations/bengaluru.jpg" },
-  { slug: "goa", title: "Goa", state: "Goa", tag: "Twilight Beaches", img: "/images/destinations/goa.svg" },
-  { slug: "kerala", title: "Kerala", state: "Kerala", tag: "Backwaters", img: "/images/destinations/kerala.svg" },
+  { slug: "ooty", title: "Ooty", state: "Tamil Nadu", tag: "Nilgiri Hills", img: "/images/destinations/ooty.webp" },
+  { slug: "chennai", title: "Chennai", state: "Tamil Nadu", tag: "Coastal City", img: "/images/destinations/chennai.webp" },
+  { slug: "kodaikanal", title: "Kodaikanal", state: "Tamil Nadu", tag: "Pine & Lakes", img: "/images/destinations/kodaikanal.webp" },
+  { slug: "madurai", title: "Madurai", state: "Tamil Nadu", tag: "Temple Heritage", img: "/images/destinations/madurai.webp" },
+  { slug: "coimbatore", title: "Coimbatore", state: "Tamil Nadu", tag: "Western Ghats", img: "/images/destinations/coimbatore.webp" },
+  { slug: "mysuru", title: "Mysuru", state: "Karnataka", tag: "Royal Palaces", img: "/images/destinations/mysuru.webp" },
+  { slug: "bengaluru", title: "Bengaluru", state: "Karnataka", tag: "Metro & Parks", img: "/images/destinations/bengaluru.webp" },
+  { slug: "goa", title: "Goa", state: "Goa", tag: "Twilight Beaches", img: "/images/destinations/goa.webp" },
+  { slug: "kerala", title: "Kerala", state: "Kerala", tag: "Backwaters", img: "/images/destinations/kerala.webp" },
 ];
 
 const ALL_MODULES = [
@@ -138,8 +138,8 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden aspect-video bg-aurora-bg-main">
                 <Image
-                  src="/images/hero/hero-ecosystem.jpg"
-                  alt="BON VOYAGE digital planet Earth globe with orbital multimodal travel arcs"
+                  src="/images/hero/hero-transport-desktop.webp"
+                  alt="BON VOYAGE multimodal train, intercity bus, SUV and airplane hero landscape"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"

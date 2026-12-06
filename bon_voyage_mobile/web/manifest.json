@@ -1,0 +1,35 @@
+{
+    "name": "BON VOYAGE — One Journey. Every Possibility.",
+    "short_name": "BON VOYAGE",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#05091B",
+    "theme_color": "#05091B",
+    "description": "Compare transport, plan routes, and travel smarter with BON VOYAGE.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

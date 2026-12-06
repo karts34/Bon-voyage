@@ -93,11 +93,13 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
       final reply = res['reply']?.toString() ??
           res['response']?.toString() ??
           'Here is a structured BON VOYAGE plan.';
-      final structured = res['structured_plan'] is Map
-          ? (res['structured_plan'] as Map).cast<String, dynamic>()
-          : res['structured'] is Map
-              ? (res['structured'] as Map).cast<String, dynamic>()
-              : null;
+      final structured = res['structured_payload'] is Map
+          ? (res['structured_payload'] as Map).cast<String, dynamic>()
+          : res['structured_plan'] is Map
+              ? (res['structured_plan'] as Map).cast<String, dynamic>()
+              : res['structured'] is Map
+                  ? (res['structured'] as Map).cast<String, dynamic>()
+                  : null;
       setState(() {
         _sending = false;
         _messages.add(_ChatMessage(

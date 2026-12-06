@@ -48,6 +48,52 @@ def test_health_check():
     assert res.json()["status"] == "ok"
 
 
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:8085",
+        "http://127.0.0.1:8085",
+        "http://localhost:8086",
+        "http://127.0.0.1:8086",
+    ],
+)
+def test_travel_api_cors_preflight_allows_development_origins(origin):
+    res = client.options(
+        "/api/v1/journeys/compare",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type",
+        },
+    )
+
+    assert res.status_code == 200
+    assert res.headers["access-control-allow-origin"] == origin
+    assert "POST" in res.headers["access-control-allow-methods"]
+    allowed_headers = res.headers["access-control-allow-headers"].lower()
+    assert "authorization" in allowed_headers
+    assert "content-type" in allowed_headers
+    assert res.headers.get("access-control-allow-credentials") != "true"
+
+
+def test_cors_headers_are_present_on_validation_errors():
+    origin = "http://localhost:8086"
+    res = client.post(
+        "/api/v1/journeys/compare",
+        headers={"Origin": origin},
+        json={
+            "origin_slug": "salem",
+            "destination_slug": "salem",
+            "departure_date": "2026-12-20",
+        },
+    )
+
+    assert res.status_code == 400
+    assert res.headers["access-control-allow-origin"] == origin
+
+
 def test_journey_search_validation_rejects_same_city():
     res = client.post(
         "/api/v1/journeys/search",
@@ -79,6 +125,30 @@ def test_salem_to_chennai_comparison_and_scoring():
     assert data["cheapest"]["option"]["price_min_inr"] == 180
     assert data["cheapest"]["option"]["price_max_inr"] == 400
     assert data["fastest"] is not None
+    assert "Demonstration" in data["data_notice"]
+    assert all(
+        result["option"]["data_status"] in {"DEMONSTRATION", "ESTIMATED"}
+        for result in data["results"]
+    )
+
+
+@pytest.mark.parametrize("mode", ["taxi", "bike"])
+def test_supported_estimated_corridor_modes_are_labeled(mode):
+    res = client.post(
+        "/api/v1/journeys/compare",
+        json={
+            "origin_slug": "salem",
+            "destination_slug": "chennai",
+            "departure_date": "2026-12-20",
+            "preferred_modes": [mode],
+        },
+    )
+
+    assert res.status_code == 200
+    results = res.json()["results"]
+    assert results
+    assert all(result["option"]["mode_code"] == mode for result in results)
+    assert all(result["option"]["data_status"] == "ESTIMATED" for result in results)
 
 
 def test_transport_sorting_and_filters():

@@ -70,7 +70,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 AuroraTextField(
                   controller: _emailCtrl,
                   label: 'Email',
-                  hint: 'arun.kumar@bonvoyage.in',
+                  hint: 'traveler@bonvoyage.in',
                   prefixIcon: Icons.email_outlined,
                 ),
                 const SizedBox(height: 16),

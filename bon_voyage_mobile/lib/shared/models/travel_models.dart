@@ -367,7 +367,7 @@ class DestinationModel {
       category: json['category']?.toString() ?? '',
       bestSeason: json['best_season']?.toString() ?? '',
       avgDailyBudgetInr: (json['avg_daily_budget_inr'] as num?)?.toInt() ?? 0,
-      imagePath: json['image_path']?.toString() ?? '/images/destinations/chennai.jpg',
+      imagePath: json['image_path']?.toString() ?? '/images/destinations/chennai.webp',
       localFoods:
           (json['local_foods'] as List?)?.map((e) => e.toString()).toList() ??
               const [],
@@ -425,7 +425,7 @@ class AttractionModel {
           (json['distance_from_center_km'] as num?)?.toDouble() ?? 2.0,
       accessibilityNote: json['accessibility_note']?.toString() ?? '',
       nearbyTransport: json['nearby_transport']?.toString() ?? '',
-      imagePath: json['image_path']?.toString() ?? '/images/destinations/chennai.jpg',
+      imagePath: json['image_path']?.toString() ?? '/images/destinations/chennai.webp',
       dataStatus: json['data_status']?.toString() ?? 'ESTIMATED',
     );
   }
@@ -479,7 +479,7 @@ class StayModel {
       providerName: json['provider_name']?.toString() ?? 'Partner Slot',
       bookingRedirectUrl:
           json['booking_redirect_url']?.toString() ?? 'https://www.makemytrip.com',
-      imagePath: json['image_path']?.toString() ?? '/images/hotels/boutique.svg',
+      imagePath: json['image_path']?.toString() ?? '/images/hotels/hotel-standard.webp',
       ratingNote: json['rating_note']?.toString() ?? '',
       dataStatus: json['data_status']?.toString() ?? 'DEMONSTRATION',
     );

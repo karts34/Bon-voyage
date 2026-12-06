@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds permit LAN HTTP endpoints for physical device / emulator testing.
+     Release builds use main/res/xml/network_security_config.xml (HTTPS required). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

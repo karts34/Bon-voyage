@@ -220,14 +220,14 @@ def seed_database(db: Session) -> None:
             "category": "Coastal City",
             "best_season": "November – February",
             "avg_daily_budget_inr": 2400,
-            "image_path": "/images/destinations/chennai.jpg",
+            "image_path": "/images/destinations/chennai.webp",
             "local_foods": ["Filter Coffee & Pongal", "Mylapore Dosai", "Marina Sundal", "Chettinad Meals"],
             "travel_tips": ["Use Chennai Metro (CMRL) between Central, Egmore, Guindy, and Airport to bypass peak road traffic.", "Carry sun protection for daytime coastal walks."],
             "attractions": [
-                ("Marina Beach", "Nature", "Expansive urban shoreline ideal for sunrise and twilight strolls along the Bay of Bengal.", None, "Free public beach access", 90, 13.0500, 80.2824, 3.8, "Paved promenade along main stretch", "MRTS Thiruvallikeni / Bus / Auto"),
-                ("Kapaleeshwarar Temple", "Historical", "Iconic Dravidian gopuram architecture in historic Mylapore.", None, "Free entry; special darshan fees may apply", 75, 13.0338, 80.2699, 5.2, "Footwear removal required; check ramp entry", "Mylapore MRTS / Metro Thirumayilai"),
-                ("Fort St. George", "Historical", "17th-century coastal fortress and museum complex showcasing Chennai's colonial and legislative heritage.", None, "Museum entry nominal; verify counter rates", 90, 13.0796, 80.2870, 2.1, "Ground courtyard accessible; ID check at gate", "Chennai Fort MRTS / High Court Metro"),
-                ("Government Museum Egmore", "Cultural", "Historic museum complex featuring Chola bronzes and heritage galleries.", 50, "Illustrative fee ~₹50; verify counter rates", 120, 13.0725, 80.2564, 2.4, "Ground-floor galleries accessible", "Egmore Railway & Metro"),
+                ("Marina Beach", "Nature", "Expansive urban shoreline ideal for sunrise and twilight strolls along the Bay of Bengal.", None, "Free public beach access", 90, 13.0500, 80.2824, 3.8, "Paved promenade along main stretch", "MRTS Thiruvallikeni / Bus / Auto", "/images/attractions/marina-beach.webp"),
+                ("Kapaleeshwarar Temple", "Historical", "Iconic Dravidian gopuram architecture in historic Mylapore.", None, "Free entry; special darshan fees may apply", 75, 13.0338, 80.2699, 5.2, "Footwear removal required; check ramp entry", "Mylapore MRTS / Metro Thirumayilai", "/images/attractions/kapaleeshwarar.webp"),
+                ("Fort St. George", "Historical", "17th-century coastal fortress and museum complex showcasing Chennai's colonial and legislative heritage.", None, "Museum entry nominal; verify counter rates", 90, 13.0796, 80.2870, 2.1, "Ground courtyard accessible; ID check at gate", "Chennai Fort MRTS / High Court Metro", "/images/attractions/fort-st-george.webp"),
+                ("Government Museum Egmore", "Cultural", "Historic museum complex featuring Chola bronzes and heritage galleries.", 50, "Illustrative fee ~₹50; verify counter rates", 120, 13.0725, 80.2564, 2.4, "Ground-floor galleries accessible", "Egmore Railway & Metro", "/images/attractions/government-museum.webp"),
             ],
         },
         {
@@ -238,7 +238,7 @@ def seed_database(db: Session) -> None:
             "category": "Hill Station",
             "best_season": "October – June",
             "avg_daily_budget_inr": 2600,
-            "image_path": "/images/destinations/ooty.jpg",
+            "image_path": "/images/destinations/ooty.webp",
             "local_foods": ["Homemade Nilgiri Chocolates", "Fresh Varkey & Masala Tea", "Eucalyptus Honey"],
             "travel_tips": ["Book Nilgiri Mountain Railway seats early on IRCTC during peak months.", "Carry a light jacket even in summer evenings."],
             "attractions": [
@@ -254,7 +254,7 @@ def seed_database(db: Session) -> None:
             "category": "Hill Station",
             "best_season": "September – May",
             "avg_daily_budget_inr": 2500,
-            "image_path": "/images/destinations/kodaikanal.jpg",
+            "image_path": "/images/destinations/kodaikanal.webp",
             "local_foods": ["Artisanal Cheese", "Spiced Corn & Hot Chocolate", "Hill Banana"],
             "travel_tips": ["Nearest major railhead is Kodai Road (~80 km uphill by bus or taxi).", "Morning walks before 9 AM offer the clearest valley views."],
             "attractions": [
@@ -270,7 +270,7 @@ def seed_database(db: Session) -> None:
             "category": "Transit & Hills",
             "best_season": "October – March",
             "avg_daily_budget_inr": 1700,
-            "image_path": "/images/destinations/salem.jpg",
+            "image_path": "/images/destinations/salem.webp",
             "local_foods": ["Salem Thattuvadai Set", "Malgova Mangoes (Seasonal)", "Kambu Koozh"],
             "travel_tips": ["Salem Junction offers frequent rail links to Chennai, Bengaluru, and Coimbatore.", "Yercaud is just ~32 km uphill via 20 hairpin bends."],
             "attractions": [
@@ -286,7 +286,7 @@ def seed_database(db: Session) -> None:
             "category": "City & Foothills",
             "best_season": "October – March",
             "avg_daily_budget_inr": 2100,
-            "image_path": "/images/destinations/coimbatore.svg",
+            "image_path": "/images/destinations/coimbatore.webp",
             "local_foods": ["Kongu Arisi Paruppu Sadam", "Kalan Pepper Fry", "Annapoorna Filter Coffee"],
             "travel_tips": ["Coimbatore Junction connects seamlessly to Mettupalayam for the Nilgiri Mountain Railway."],
             "attractions": [
@@ -302,7 +302,7 @@ def seed_database(db: Session) -> None:
             "category": "Heritage",
             "best_season": "October – March",
             "avg_daily_budget_inr": 1900,
-            "image_path": "/images/destinations/madurai.jpg",
+            "image_path": "/images/destinations/madurai.webp",
             "local_foods": ["Jigarthanda", "Madurai Bun Parotta", "Kari Dosai"],
             "travel_tips": ["Dress modestly when visiting temple complexes; mobile phones may require locker storage."],
             "attractions": [
@@ -318,7 +318,7 @@ def seed_database(db: Session) -> None:
             "category": "Heritage",
             "best_season": "October – February",
             "avg_daily_budget_inr": 2300,
-            "image_path": "/images/destinations/mysuru.svg",
+            "image_path": "/images/destinations/mysuru.webp",
             "local_foods": ["Mysore Pak", "Mysore Masala Dosa", "Nanjangud Rasabale"],
             "travel_tips": ["Mysore Palace illumination typically occurs on Sunday evenings and festive days—verify locally."],
             "attractions": [
@@ -334,7 +334,7 @@ def seed_database(db: Session) -> None:
             "category": "Tech Hub",
             "best_season": "Year-round (Peak Oct – Feb)",
             "avg_daily_budget_inr": 3000,
-            "image_path": "/images/destinations/bengaluru.jpg",
+            "image_path": "/images/destinations/bengaluru.webp",
             "local_foods": ["Benne Masala Dosa", "Bisi Bele Bath", "Craft Coffee in Indiranagar"],
             "travel_tips": ["Use Namma Metro Purple & Green lines to avoid peak outer-ring traffic."],
             "attractions": [
@@ -350,7 +350,7 @@ def seed_database(db: Session) -> None:
             "category": "Beach",
             "best_season": "November – February",
             "avg_daily_budget_inr": 3200,
-            "image_path": "/images/destinations/goa.svg",
+            "image_path": "/images/destinations/goa.webp",
             "local_foods": ["Goan Fish Curry & Rice", "Bebinca", "Poi Bread & Ros Omelette"],
             "travel_tips": ["Renting a licensed two-wheeler or pre-booking metered GoaMiles cabs helps manage coastal distances."],
             "attractions": [
@@ -366,7 +366,7 @@ def seed_database(db: Session) -> None:
             "category": "Backwaters",
             "best_season": "September – March",
             "avg_daily_budget_inr": 2800,
-            "image_path": "/images/destinations/kerala.svg",
+            "image_path": "/images/destinations/kerala.webp",
             "local_foods": ["Appam & Vegetable/Malabar Stew", "Karimeen Pollichathu", "Pazham Pori"],
             "travel_tips": ["Try the Kochi Water Metro for scenic, eco-friendly island transfers."],
             "attractions": [
@@ -382,7 +382,7 @@ def seed_database(db: Session) -> None:
             "category": "Heritage & Capital",
             "best_season": "October – March",
             "avg_daily_budget_inr": 2900,
-            "image_path": "/images/destinations/delhi.jpg",
+            "image_path": "/images/destinations/delhi.webp",
             "local_foods": ["Chandni Chowk Chole Bhature", "Paranthe Wali Gali", "Dilli Chaat"],
             "travel_tips": ["Delhi Metro Airport Express & Yellow/Violet lines connect New Delhi Rail, IGI Airport, and major monuments efficiently."],
             "attractions": [
@@ -410,7 +410,9 @@ def seed_database(db: Session) -> None:
         )
         db.add(dest)
         db.flush()
-        for (name, cat, desc, fee, fee_note, dur, lat, lng, dist, access, near_tr) in d_data["attractions"]:
+        for row in d_data["attractions"]:
+            name, cat, desc, fee, fee_note, dur, lat, lng, dist, access, near_tr = row[:11]
+            attr_img = row[11] if len(row) > 11 else d_data["image_path"]
             db.add(
                 TouristAttraction(
                     destination_id=dest.id,
@@ -425,28 +427,28 @@ def seed_database(db: Session) -> None:
                     distance_from_center_km=dist,
                     accessibility_note=access,
                     nearby_transport=near_tr,
-                    image_path=d_data["image_path"],
+                    image_path=attr_img,
                     data_status="ESTIMATED",
                 )
             )
 
     # 7. Accommodation Records (clearly labelled DEMONSTRATION)
     stays = [
-        ("chennai", "Marina Horizon Suites", "Hotel", "mid_range", 2800, 2.1, ["Wi-Fi", "Metro Access", "Breakfast Option"], "/images/hotels/boutique.svg"),
-        ("chennai", "Central Railside Backpacker Inn", "Hostel", "budget", 950, 0.8, ["Wi-Fi", "24h Check-in", "Lockers"], "/images/hotels/budget.svg"),
-        ("chennai", "Coromandel Aurora Rooftop", "Hotel", "luxury", 6800, 4.5, ["Rooftop Pool", "Airport Shuttle", "Spa"], "/images/hotels/luxury.svg"),
-        ("ooty", "Nilgiri Mist Tea Cottage", "Boutique", "mid_range", 2600, 1.9, ["Mountain View", "Tea Estate Walk", "Wi-Fi"], "/images/hotels/boutique.svg"),
-        ("ooty", "Charing Cross Traveler Stay", "Hotel", "budget", 1100, 0.6, ["Hot Water", "Heater", "Bus Stand Nearby"], "/images/hotels/budget.svg"),
-        ("kodaikanal", "Pine Crest Lakeside Retreat", "Resort", "mid_range", 2900, 1.4, ["Lake Proximity", "Bonfire", "Wi-Fi"], "/images/hotels/boutique.svg"),
-        ("bengaluru", "Cubbon Skyline Executive Stay", "Hotel", "luxury", 5900, 1.5, ["Metro Access", "Gym", "Workspace"], "/images/hotels/luxury.svg"),
-        ("bengaluru", "Indiranagar Metro Pod Stay", "Hostel", "budget", 1050, 3.2, ["Metro 300m", "Coworking", "Wi-Fi"], "/images/hotels/budget.svg"),
-        ("mysuru", "Palace Courtyard Heritage Inn", "Boutique", "mid_range", 2400, 1.1, ["Heritage Decor", "Breakfast", "Parking"], "/images/hotels/boutique.svg"),
-        ("goa", "Palolem Twilight Cove Villa", "Resort", "mid_range", 3400, 0.5, ["Beach Access", "Wi-Fi", "Scooter Rental Desk"], "/images/hotels/luxury.svg"),
-        ("kerala", "Fort Kochi Harbor House", "Homestay", "mid_range", 2500, 0.9, ["Waterfront", "Local Breakfast", "Ferry Access"], "/images/hotels/boutique.svg"),
-        ("delhi", "Connaught Central Express Hotel", "Hotel", "mid_range", 3100, 1.2, ["Metro Access", "24h Desk", "Wi-Fi"], "/images/hotels/luxury.svg"),
-        ("salem", "Shevaroy Transit Residency", "Hotel", "budget", 1200, 1.3, ["Near Salem Jn", "Parking", "Wi-Fi"], "/images/hotels/budget.svg"),
-        ("madurai", "Vaigai Heritage Courtyard", "Hotel", "mid_range", 1950, 1.5, ["Temple View", "Vegetarian Dining", "Wi-Fi"], "/images/hotels/boutique.svg"),
-        ("coimbatore", "Nilgiri Foothill Residency", "Hotel", "mid_range", 2100, 2.0, ["Station Transfer", "Wi-Fi", "Gym"], "/images/hotels/boutique.svg"),
+        ("chennai", "Marina Horizon Suites", "Hotel", "mid_range", 2800, 2.1, ["Wi-Fi", "Metro Access", "Breakfast Option"], "/images/hotels/hotel-standard.webp"),
+        ("chennai", "Central Railside Backpacker Inn", "Hostel", "budget", 950, 0.8, ["Wi-Fi", "24h Check-in", "Lockers"], "/images/hotels/hotel-budget.webp"),
+        ("chennai", "Coromandel Aurora Rooftop", "Hotel", "luxury", 6800, 4.5, ["Rooftop Pool", "Airport Shuttle", "Spa"], "/images/hotels/hotel-premium.webp"),
+        ("ooty", "Nilgiri Mist Tea Cottage", "Boutique", "mid_range", 2600, 1.9, ["Mountain View", "Tea Estate Walk", "Wi-Fi"], "/images/hotels/hotel-standard.webp"),
+        ("ooty", "Charing Cross Traveler Stay", "Hotel", "budget", 1100, 0.6, ["Hot Water", "Heater", "Bus Stand Nearby"], "/images/hotels/hotel-budget.webp"),
+        ("kodaikanal", "Pine Crest Lakeside Retreat", "Resort", "mid_range", 2900, 1.4, ["Lake Proximity", "Bonfire", "Wi-Fi"], "/images/hotels/resort.webp"),
+        ("bengaluru", "Cubbon Skyline Executive Stay", "Hotel", "luxury", 5900, 1.5, ["Metro Access", "Gym", "Workspace"], "/images/hotels/hotel-premium.webp"),
+        ("bengaluru", "Indiranagar Metro Pod Stay", "Hostel", "budget", 1050, 3.2, ["Metro 300m", "Coworking", "Wi-Fi"], "/images/hotels/hotel-budget.webp"),
+        ("mysuru", "Palace Courtyard Heritage Inn", "Boutique", "mid_range", 2400, 1.1, ["Heritage Decor", "Breakfast", "Parking"], "/images/hotels/hotel-reception.webp"),
+        ("goa", "Palolem Twilight Cove Villa", "Resort", "mid_range", 3400, 0.5, ["Beach Access", "Wi-Fi", "Scooter Rental Desk"], "/images/hotels/resort.webp"),
+        ("kerala", "Fort Kochi Harbor House", "Homestay", "mid_range", 2500, 0.9, ["Waterfront", "Local Breakfast", "Ferry Access"], "/images/hotels/hotel-dining.webp"),
+        ("delhi", "Connaught Central Express Hotel", "Hotel", "mid_range", 3100, 1.2, ["Metro Access", "24h Desk", "Wi-Fi"], "/images/hotels/hotel-reception.webp"),
+        ("salem", "Shevaroy Transit Residency", "Hotel", "budget", 1200, 1.3, ["Near Salem Jn", "Parking", "Wi-Fi"], "/images/hotels/hotel-budget.webp"),
+        ("madurai", "Vaigai Heritage Courtyard", "Hotel", "mid_range", 1950, 1.5, ["Temple View", "Vegetarian Dining", "Wi-Fi"], "/images/hotels/hotel-dining.webp"),
+        ("coimbatore", "Nilgiri Foothill Residency", "Hotel", "mid_range", 2100, 2.0, ["Station Transfer", "Wi-Fi", "Gym"], "/images/hotels/hotel-standard.webp"),
     ]
     for slug, name, atype, tier, price, dist, amenities, img in stays:
         db.add(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/theme/app_colors.dart';
 import '../../shared/services/auth_provider.dart';
 import '../../shared/widgets/aurora_buttons.dart';
 import '../../shared/widgets/aurora_surfaces.dart';

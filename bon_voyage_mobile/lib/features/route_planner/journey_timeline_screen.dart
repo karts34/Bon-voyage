@@ -32,7 +32,7 @@ class JourneyTimelineScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuroraScaffold(
-      appBar: AuroraAppBar(title: 'Journey Timeline'),
+      appBar: const AuroraAppBar(title: 'Journey Timeline'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
