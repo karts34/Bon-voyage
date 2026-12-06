@@ -20,7 +20,7 @@ The API project is connected to a Neon Free PostgreSQL database in the Vercel `i
 - A database-backed location search returned Salem; destination, attraction, and accommodation queries returned seeded records.
 - Journey search for Salem to Chennai returned six illustrative options.
 - An OPTIONS preflight from the exact frontend Preview origin returned HTTP 200 with that origin in `Access-Control-Allow-Origin`.
-- Latest source commit pushed to the branch: `7432a9f` (`chore: trigger BON VOYAGE preview build`). The latest frontend and API Git deployments were Ready Preview deployments.
+- Both links are stable branch aliases and follow the latest Ready Preview deployment from `vercel-preview-prep`.
 
 Authentication routes and login UI are deployed, but a real account signup/login flow has not been exercised with a user account. Do not use a fixed demo administrator in Preview or Production.
 
