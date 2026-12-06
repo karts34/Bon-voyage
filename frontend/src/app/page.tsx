@@ -6,6 +6,7 @@ import Image from "next/image";
 import {
   Activity,
   ArrowRight,
+  ArrowUpRight,
   BedDouble,
   CalendarDays,
   CheckCircle2,
@@ -60,6 +61,17 @@ const ALL_MODULES = [
   { title: "Multilingual Experience", desc: "Interface and AI support across English, Tamil & Hindi.", href: "/settings/language", icon: Languages },
   { title: "Authorized Booking Handoff", desc: "Transparent external provider redirects without fake ticketing.", href: "/booking-summary", icon: ShieldCheck },
   { title: "Personal Dashboard", desc: "Saved trips, recent searches, favourites & reminders.", href: "/dashboard", icon: CheckCircle2 },
+];
+
+const TRAVEL_TOOLS = [
+  { title: "Compare", description: "Compare train, bus, flight and more.", href: "/compare", image: "/images/transport/train.webp", icon: Scale },
+  { title: "Routes", description: "Find connected multimodal routes.", href: "/route-planner", image: "/images/onboarding/onboarding-routes.webp", icon: Map },
+  { title: "AI Guide", description: "Plan with multilingual travel insights.", href: "/ai-assistant", image: "/images/onboarding/onboarding-ai.webp", icon: Sparkles },
+  { title: "Budget", description: "Plan and optimize your trip budget.", href: "/budget-optimizer", image: "/images/hotels/hotel-budget.webp", icon: Wallet },
+  { title: "Guide", description: "Explore local places and attractions.", href: "/tourist-guide", image: "/images/attractions/kapaleeshwarar.webp", icon: Globe2 },
+  { title: "Hotels", description: "Discover stays for your journey.", href: "/accommodation", image: "/images/hotels/hotel-premium.webp", icon: BedDouble },
+  { title: "Itinerary", description: "Build a personal day-by-day plan.", href: "/itinerary", image: "/images/onboarding/onboarding-explore.webp", icon: CalendarDays },
+  { title: "Live Status", description: "Check available travel updates.", href: "/live-status", image: "/images/transport/flight.webp", icon: Activity },
 ];
 
 export default function HomePage() {
@@ -337,6 +349,35 @@ export default function HomePage() {
               </Button>
             </Link>
           </GlassPanel>
+        </div>
+      </section>
+
+      {/* TRAVEL INTELLIGENCE TOOLS */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 py-14 space-y-6">
+        <div>
+          <Badge tone="info">Plan with confidence</Badge>
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl mt-2">Travel Intelligence <span className="text-aurora-accent-cyan">Tools</span></h2>
+          <p className="text-sm text-aurora-text-secondary mt-1">Everything you need to shape a smoother journey.</p>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {TRAVEL_TOOLS.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <Link key={tool.title} href={tool.href} className="group relative isolate min-h-[246px] sm:min-h-[280px] overflow-hidden rounded-2xl border border-[#536DFF]/70 bg-[#101D3B] shadow-[0_0_18px_rgba(65,105,255,.12)] transition duration-300 hover:-translate-y-1 hover:border-[#54E8FF] hover:shadow-[0_0_26px_rgba(53,213,242,.24)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#54E8FF]">
+                <Image src={tool.image} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw" className="z-0 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05091B] via-[#08112c]/55 to-[#08112c]/5" />
+                <div className="absolute inset-0 z-20 flex flex-col justify-end p-3 sm:p-5">
+                  <div className="mb-3 flex items-center gap-2 sm:gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#54E8FF]/70 bg-gradient-to-br from-[#4169FF]/90 to-[#7955FF]/90 text-white shadow-[0_0_18px_rgba(83,109,255,.36)]"><Icon className="h-5 w-5" /></span>
+                    <h3 className="font-heading text-base font-extrabold text-white drop-shadow sm:text-xl">{tool.title}</h3>
+                  </div>
+                  <p className="max-w-[90%] text-xs leading-relaxed text-[#E0E9FF] sm:text-sm">{tool.description}</p>
+                  <span aria-hidden="true" className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#54E8FF]/80 bg-[#07122F]/80 text-white transition group-hover:bg-[#4169FF] sm:bottom-5 sm:right-5"><ArrowUpRight className="h-4 w-4" /></span>
+                  <span className="sr-only">Open {tool.title}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

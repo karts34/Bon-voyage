@@ -44,27 +44,18 @@ export default function LoginPage() {
     <main className="relative isolate flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#05091B] px-4 py-7 sm:px-6 sm:py-10">
       <div className="absolute inset-0 -z-20">
         <Image
-          src="/images/backgrounds/login-background-desktop.webp"
+          src="/images/backgrounds/login-cinematic.webp"
           alt=""
           aria-hidden="true"
           fill
           priority
           sizes="100vw"
-          className="hidden object-cover object-center md:block"
-        />
-        <Image
-          src="/images/backgrounds/login-background-mobile.webp"
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center md:hidden"
+          className="object-cover object-center"
         />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,9,27,.18)_0%,rgba(5,9,27,.32)_46%,rgba(5,9,27,.62)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,9,27,.12)_0%,rgba(5,9,27,.28)_48%,rgba(5,9,27,.58)_100%)]"
       />
       <div
         aria-hidden="true"
@@ -73,7 +64,7 @@ export default function LoginPage() {
 
       <section className="mx-auto flex w-full max-w-[560px] flex-col items-center motion-safe:animate-[auth-enter_.42s_ease-out_both]">
         <div className="mb-2 drop-shadow-[0_0_20px_rgba(65,105,255,.28)]">
-          <BrandLogo size="lg" href="" />
+          <BrandLogo size="hero" href="" />
         </div>
         <h1 className="text-center font-heading text-[30px] font-extrabold leading-tight text-[#F7F8FF] sm:text-[38px]">
           Welcome Back

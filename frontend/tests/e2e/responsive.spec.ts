@@ -61,7 +61,7 @@ test("end-to-end travel workflows: AI chat, itinerary, budget, live status, and 
   // 2. Budget Optimizer real-time output
   await page.goto("/budget-optimizer", { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toContainText("Interactive Trip Budget Planner");
-  await expect(page.locator("body")).toContainText("Contingency Allowance");
+  await expect(page.locator("body")).toContainText("Optimize with AI");
 
   // 3. Itinerary Generator
   await page.goto("/itinerary", { waitUntil: "networkidle" });
@@ -82,7 +82,7 @@ test("end-to-end travel workflows: AI chat, itinerary, budget, live status, and 
 
   // 6. Demo Traveler Login -> Dashboard
   await page.goto("/login", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /Fill Demo Traveler Credentials/i }).click();
+  await page.getByRole("button", { name: /Use Demo Traveller/i }).click();
   await page.getByRole("button", { name: /^Login$/i }).click();
   await page.waitForURL("**/dashboard", { timeout: 10000 });
   await expect(page.locator("h1")).toContainText("Good Morning");

@@ -20,7 +20,7 @@ const SIZE_CLASSES: Record<BrandLogoSize, string> = {
 };
 
 /**
- * Displays the official BON VOYAGE brand asset (/brand/bon-voyage-logo.png)
+ * Displays the supplied official BON VOYAGE Earth logo
  * preserving its original aspect ratio, or the compact icon (/brand/bon-voyage-icon.png).
  * Falls back to a temporary text wordmark only if the image fails to load.
  */
@@ -31,11 +31,11 @@ export function BrandLogo({
   href = "/",
 }: BrandLogoProps) {
   const [imgMissing, setImgMissing] = useState(false);
-  const src = compact ? "/brand/bon-voyage-icon.png" : "/brand/bon-voyage-logo.png";
+  const src = compact ? "/brand/bon-voyage-icon.png" : "/brand/bon-voyage-official.png";
 
   const imgClass = compact
     ? "h-10 w-10 rounded-md object-contain"
-    : `${SIZE_CLASSES[size]} object-contain rounded-md`;
+    : `${SIZE_CLASSES[size]} object-contain`;
 
   const content = (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -43,7 +43,7 @@ export function BrandLogo({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
-          alt="BON VOYAGE — One Journey. Every Possibility."
+          alt="Official BON VOYAGE logo — One Journey. Every Possibility."
           onError={() => setImgMissing(true)}
           className={imgClass}
         />
